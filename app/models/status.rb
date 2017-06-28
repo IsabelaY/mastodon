@@ -31,6 +31,7 @@
 #  in_reply_to_id               :bigint(8)
 #  poll_id                      :bigint(8)
 #  reblog_of_id                 :bigint(8)
+#  public_in_local              :boolean
 #
 
 class Status < ApplicationRecord
