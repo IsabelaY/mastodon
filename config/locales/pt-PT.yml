@@ -2224,7 +2224,13 @@ pt-PT:
     review_link: Rever termos de serviço
     title: Os termos de serviço de %{domain} estão a ser alterados
   themes:
-    default: Mastodon
+    default: Colorides
+    contrast: Mastodon (alto contraste)
+    mastodon-light: Mastodon (claro)
+    mastodon: Mastodon
+    macaron: Macaron (Pastel claro)
+    system: Automático (usar tema do sistema)
+    fairy-floss: Fairy Floss (Pastel escuro)
   time:
     formats:
       default: "%H:%M em %d de %b de %Y"
