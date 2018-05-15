@@ -2226,7 +2226,13 @@ en:
     review_link: Review terms of service
     title: The terms of service of %{domain} are changing
   themes:
-    default: Mastodon
+    default: Colorides
+    contrast: Mastodon (High contrast)
+    mastodon-light: Mastodon (Light)
+    mastodon: Mastodon (Dark)
+    macaron: Macaron (Pastel light)
+    fairy-floss: Fairy Floss (Pastel dark)
+    system: Automatic (use system theme)
   time:
     formats:
       default: "%b %d, %Y, %H:%M"
