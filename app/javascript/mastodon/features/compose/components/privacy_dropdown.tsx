@@ -8,6 +8,7 @@ import type { StatusVisibility } from '@/mastodon/api_types/statuses';
 import { Popover } from '@/mastodon/components/popover';
 import AlternateEmailIcon from '@/material-icons/400-24px/alternate_email.svg?react';
 import LockIcon from '@/material-icons/400-24px/lock.svg?react';
+import GroupIcon from '@/material-icons/400-24px/group.svg?react'
 import PublicIcon from '@/material-icons/400-24px/public.svg?react';
 import QuietTimeIcon from '@/material-icons/400-24px/quiet_time.svg?react';
 import { DropdownSelector } from 'mastodon/components/dropdown_selector';
@@ -41,6 +42,8 @@ export const messages = defineMessages({
     id: 'privacy.direct.long',
     defaultMessage: 'Everyone mentioned in the post',
   },
+  local_short: { id: 'privacy.local.short', defaultMessage: 'Local' },
+  local_long: { id: 'privacy.local.long', defaultMessage: 'Post local public timeline'},
   change_privacy: {
     id: 'privacy.change',
     defaultMessage: 'Change post privacy',
@@ -109,6 +112,7 @@ const PrivacyDropdown: React.FC<PrivacyDropdownProps> = ({
       text: intl.formatMessage(messages.public_short),
       meta: intl.formatMessage(messages.public_long),
     },
+    { icon: 'users', iconComponent: GroupIcon, value: 'local', text: intl.formatMessage(messages.local_short), meta: intl.formatMessage(messages.local_long) },
     {
       icon: 'unlock',
       iconComponent: QuietTimeIcon,
