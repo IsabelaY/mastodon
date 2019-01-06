@@ -128,6 +128,18 @@ class ApplicationController < ActionController::Base
     @current_session = SessionActivation.find_by(session_id: cookies.signed['_session_id']) if cookies.signed['_session_id'].present?
   end
 
+  def current_emoji_size_simple
+    return current_user&.setting_emoji_size_simple
+  end
+  
+  def current_emoji_size_detailed
+    return current_user&.setting_emoji_size_detailed
+  end
+  
+  def current_emoji_size_name
+    return current_user&.setting_emoji_size_name
+  end
+
   def check_self_destruct!
     return unless self_destruct?
 
