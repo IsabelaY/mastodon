@@ -2445,3 +2445,8 @@ pt-PT:
   wrapstodon:
     description: Veja como %{name} utilizou o Mastodon este ano!
     title: Wrapstodon %{year} de %{name}
+  bbcode:
+    title: BBCode
+    explanation_html: 'Tu podes configurar quais tipos de BBCode serão visíveis para ti. Além destas opções, estão também disponíveis [quote] e [code].'
+    setting_enable_all: Habilitar tudo
+    setting_disable_all: Desabilitar tudo
