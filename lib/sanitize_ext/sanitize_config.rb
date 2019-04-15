@@ -32,7 +32,7 @@ class Sanitize
         next true if /^(mention|hashtag)$/.match?(e) # semantic classes
         next true if /^(ellipsis|invisible)$/.match?(e) # link formatting classes
         next true if e == 'quote-inline'
-        next true if /^(bbcode__spin|bbcode__pulse|fa-2x|fa|bbcode__flip-vertical|bbcode__flip-horizontal|fa-flip-vertical|fa-flip-horizontal|bbcode__b|bbcode__i|quote|fa-3x|fa-4x|fa-5x)$/.match?(e)
+        next true if /^bbcode__([a-z2-5\-]+)$/.match?(e)
       end
 
       node['class'] = class_list.join(' ')
@@ -113,7 +113,7 @@ class Sanitize
       attributes: {
         :all => %w(lang),
         'a' => %w(href rel class translate),
-        'span' => %w(class translate),
+        'span' => %w(class translate data-bbcodecolor data-bbcodecolor data-bbcodesize),
         'ol' => %w(start reversed),
         'li' => %w(value),
         'p' => %w(class),
