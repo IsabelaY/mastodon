@@ -46,6 +46,7 @@
           .status__content .emojione, .reply-indicator__content .emojione {
             width: #{current_emoji_size_simple}px;
             height: #{current_emoji_size_simple}px;
+            margin: 0ex .1em 0ex;
           }
     - unless current_emoji_size_detailed.nil?
       %style{nonce: request.content_security_policy_nonce}
@@ -53,6 +54,7 @@
           .detailed-status .status__content .emojione {
             width: #{current_emoji_size_detailed}px;
             height: #{current_emoji_size_detailed}px;
+            margin: 0ex .1em 0ex;
           }
     - unless current_emoji_size_name.nil?
       %style{nonce: request.content_security_policy_nonce}
@@ -60,6 +62,7 @@
           .emojione {
             width: #{current_emoji_size_name}px;
             height: #{current_emoji_size_name}px;
+            margin: 0ex .1em 0ex;
           }
     
     - unless current_bbcode_spin
@@ -113,7 +116,6 @@
             transform: none !important;
           }
     
-        
     - unless current_bbcode_b
       %style{nonce: request.content_security_policy_nonce}
         :plain
