@@ -49,6 +49,7 @@ export const StatusHeader: FC<StatusHeaderProps> = ({
   }
   const statusAccount = status.account;
   const editedAt = status.edited_at;
+  const visibilityIcon = status.public_in_local ? 'local' : status.visibility;
 
   return (
     /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events */
@@ -72,7 +73,7 @@ export const StatusHeader: FC<StatusHeaderProps> = ({
         className='status__relative-time'
       >
         <span className='status__visibility-icon'>
-          <VisibilityIcon visibility={status.visibility} />
+          <VisibilityIcon visibility={visibilityIcon} />
         </span>
         <RelativeTimestamp timestamp={status.created_at} />
         {editedAt && <StatusEditedAt editedAt={editedAt} />}
