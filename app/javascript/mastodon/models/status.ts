@@ -52,6 +52,8 @@ export interface StatusShape {
   url: string | null;
   isLoading?: boolean;
 
+  public_in_local?: boolean;
+
   // Content
   content: string;
   contentHtml: string;
