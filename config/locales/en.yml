@@ -2230,6 +2230,7 @@ en:
   themes:
     default: Colorides
     contrast: Mastodon (High contrast)
+    colorwave: Colorwave
     mastodon-light: Mastodon (Light)
     mastodon: Mastodon (Dark)
     macaron: Macaron (Pastel light)
