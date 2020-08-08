@@ -2225,6 +2225,7 @@ pt-BR:
   themes:
     default: Colorides
     contrast: Mastodon  (Alto contraste)
+    colorwave: Colorwave
     mastodon-light: Mastodon (Diurno)
     system: Automático (usar tema do sistema)
     mastodon: Mastodon (Noturno)
