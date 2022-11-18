@@ -144,6 +144,20 @@ export const LinkFooter: React.FC<{
           <li className={classes.version}>v{version}</li>
         </ul>
       </section>
+      <section>
+        <h2 className={classes.heading}>Colorid.es:</h2>
+        <ul className={classes.list}>
+          <li>
+            <a
+              href='http://sobre.colorid.es'
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              sobre.colorid.es
+            </a>
+          </li>
+        </ul>
+      </section>
     </footer>
   );
 };
