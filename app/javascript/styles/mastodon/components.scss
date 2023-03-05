@@ -1166,6 +1166,18 @@ body > [data-popover-placement] {
       display: block;
     }
   }
+
+  .article-type {
+    margin-top: 10px;
+  }
+
+  .article-type--visible {
+    display: inline-block;
+  }
+
+  .article-type img {
+    max-width: 95%;
+  }
 }
 
 .reply-indicator {
