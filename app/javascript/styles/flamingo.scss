@@ -1,3 +1,5 @@
+/*
+
 //mudança das variáveis originais (2022 por Aster, colocar antes de importar aplicação)
 $classic-base-color: #111;
 $classic-primary-color: #777;
@@ -9,9 +11,25 @@ $ui-base-lighter-color: #333 !default;
 $ui-primary-color: $classic-primary-color !default;
 $ui-secondary-color: $classic-secondary-color !default;
 $ui-highlight-color: $classic-highlight-color !default;
+
+@use 'mastodon/variables' with (
+    $classic-base-color: $classic-base-color,
+    $classic-primary-color: $classic-primary-color,
+    $classic-secondary-color: $classic-secondary-color,
+    $classic-highlight-color: $classic-highlight-color,
+
+    $ui-base-color: $ui-base-color,
+    $ui-base-lighter-color: $ui-base-lighter-color,
+    $ui-primary-color: $ui-primary-color,
+    $ui-secondary-color: $ui-secondary-color,
+    $ui-highlight-color: $ui-highlight-color,
+);
+
+*/
+
 //fim das mudanças
 
-@import 'application';
+@use 'application';
 
 /*------------------------------------------------------------------------------
 * MISC TWEAKS

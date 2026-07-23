@@ -1,5 +1,4 @@
-@import 'mastodon_colorides/variables';
+@use 'application';
 
-@import 'application';
-
-@import 'mastodon_colorides/overrides';
+@use 'mastodon_colorides/variables';
+@use 'mastodon_colorides/overrides';
