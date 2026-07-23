@@ -1,5 +1,5 @@
-@import 'colorwave_variables';
-@import 'application';
+@use 'application';
+@use 'colorwave_variables' as *;
 
 @font-face {
   font-family: 'galyon';
