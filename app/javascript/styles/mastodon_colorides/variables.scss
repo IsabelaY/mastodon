@@ -1,7 +1,15 @@
 /*
+$black: #000; // Black
+$white: #fff; // White
 
---color-black: #000; // Black
---color-white: #f8f8f8; // White
+$red-600: #b7253d !default; // Deep Carmine
+$red-500: #df405a !default; // Cerise
+$blurple-600: #170941; // Iris
+$blurple-500: #3a277d; // Brand purple
+$blurple-400: #30ddef; // Medium slate blue
+$blurple-300: #dadada; // Faded Blue
+$grey-600: #58D9BA; // Trout
+$grey-100: #f8f8f8; // Topaz
 
 --color-red-600: #b7253d; // Deep Carmine
 --color-red-500: #df405a; // Cerise
@@ -20,7 +28,7 @@ $gold-star: #30ddef; // Dark Goldenrod
 $red-bookmark: #f8f8f8;
 
 // Values from the classic Mastodon UI
-$classic-base-color: #170941;         // darker purple
+$classic-base-color: #3a277d;         // gray
 $classic-primary-color: #58D9BA;      // highlight green
 $classic-secondary-color: #30ddef;    // link color
 $classic-highlight-color: $blurple-500;
