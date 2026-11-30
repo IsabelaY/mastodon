@@ -9,13 +9,13 @@
 }
 
 blockquote.quote {
-  border: solid $darker-text-color 1px;
+  border: solid var(--color-text-primary) 1px;
   margin-left: 20px;
   display: block;
 }
 
 pre {
-  border: solid $darker-text-color 1px;
+  border: solid var(--color-text-primary) 1px;
 }
 
 @-webkit-keyframes pulse {
