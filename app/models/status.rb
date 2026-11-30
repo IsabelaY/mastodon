@@ -13,6 +13,7 @@
 #  local                        :boolean
 #  local_only                   :boolean
 #  ordered_media_attachment_ids :bigint(8)        is an Array
+#  public_in_local              :boolean
 #  quote_approval_policy        :integer          default(0), not null
 #  reply                        :boolean          default(FALSE), not null
 #  sensitive                    :boolean          default(FALSE), not null
@@ -31,7 +32,6 @@
 #  in_reply_to_id               :bigint(8)
 #  poll_id                      :bigint(8)
 #  reblog_of_id                 :bigint(8)
-#  public_in_local              :boolean
 #
 
 class Status < ApplicationRecord
