@@ -1,0 +1,91 @@
+@use 'application';
+
+:root {
+  --texto-branco: hsl(0deg, 0%, 97%);
+  --off-white: hsl(0deg, 0%, 93%);
+  --turquesa-bem-clara: hsl(171deg 78% 87%);
+  --cinza-branca: hsl(0deg, 0%, 87%);
+  --cinza-clara: hsl(0deg, 0%, 80%);
+  --laranja-aver-clara: hsl(15deg 96% 79%);
+  --laranja-clara: hsl(28deg 90% 76%);
+  --azul-clara: hsl(218deg 60% 73%);
+  --turquesa-clara: hsl(171deg 58% 66%);
+  --ciano-clara: hsl(185deg 100% 47%);
+  --laranja-escura: hsl(30deg, 73%, 44%); // laranja, cor original #67678e;
+  --colorides-base: #5a33b4; // índigo, 45% de luminosidade;
+  --indigo-escura: hsl(258deg, 96%, 26%); // índigo, cor original #3a3a50;
+  --colorides-base-escura: hsl(258deg, 100%, 19%);
+  --cinza-escura: hsl(0deg, 0%, 7%);
+
+  // bandeira mogai
+  --vermelha-mogai: #f65156; //      hsl(358,90%,64%)
+  --laranja-aver-mogai: #f87b4a; //  hsl(17,93%,63%)
+  --laranja-mogai: #fba23e; //       hsl(32,96%,61%)
+  --laranja-amar-mogai: #fece33; //  hsl(46,99%,60%)
+  --amarela-mogai: #fff729; //       hsl(58,100%,58%)
+  --verde-lim-mogai: #9fee43; //     hsl(88,83%,60%)
+  --verde-mogai: #3cfe57; //         hsl(128,99%,62%)
+  --turquesa-mogai: #58d9ba; //      hsl(166,63%,60%)
+  --ciano-mogai: #30ddef; //         hsl(186,86%,56%)
+  --azul-mogai: #5680e7; //          hsl(223,75%,62%)
+  --indigo-mogai: #754efb; //        hsl(254,96%,65%)
+  --roxa-mogai: #bc57b4; //          hsl(305,43%,54%)
+
+  // variações vermelhas
+  --vermelha-50: hsl(358deg, 86%, 97%);
+  --vermelha-100: hsl(358deg, 100%, 94%);
+  --vermelha-200: hsl(358deg, 100%, 89%);
+  --vermelha-300: hsl(358deg, 100%, 80%);
+  --vermelha-400: hsl(358deg, 100%, 66%);
+  --vermelha-500: hsl(358deg, 96%, 58%);
+  --vermelha-600: hsl(358deg, 100%, 45%);
+  --vermelha-700: hsl(358deg, 100%, 38%);
+  --vermelha-800: hsl(358deg, 92%, 33%);
+  --vermelha-900: hsl(358deg, 69%, 30%);
+  --vermelha-950: hsl(358deg, 79%, 15%);
+
+  // variações amarelas
+  --amarela-50: hsl(48deg, 100%, 96%);
+  --amarela-100: hsl(48deg, 97%, 89%);
+  --amarela-200: hsl(48deg, 98%, 76%);
+  --amarela-300: hsl(48deg, 100%, 67%);
+  --amarela-400: hsl(48deg, 100%, 52%);
+  --amarela-500: hsl(43deg, 85%, 54%);
+  --amarela-600: hsl(44deg, 80%, 44%);
+  --amarela-700: hsl(45deg, 94%, 38%);
+  --amarela-800: hsl(43deg, 100%, 30%);
+  --amarela-900: hsl(43deg, 91%, 25%);
+  --amarela-950: hsl(43deg, 97%, 14%);
+
+  // variações verdes
+  --verde-50: hsl(99deg, 76%, 97%);
+  --verde-100: hsl(99deg, 84%, 93%);
+  --verde-200: hsl(99deg, 82%, 85%);
+  --verde-300: hsl(99deg, 81%, 71%);
+  --verde-400: hsl(99deg, 86%, 54%);
+  --verde-500: hsl(99deg, 100%, 39%);
+  --verde-600: hsl(135deg, 100%, 35%);
+  --verde-700: hsl(135deg, 100%, 25%);
+  --verde-800: hsl(135deg, 98%, 20%);
+  --verde-900: hsl(135deg, 73%, 19%);
+  --verde-950: hsl(135deg, 88%, 10%);
+}
+
+* {
+  border-radius: 0 !important;
+}
+
+[data-color-scheme='dark'] {
+  --color-text-brand: var(--turquesa-mogai); // mudar depois
+}
+
+[data-color-scheme='light'] {
+  --color-text-brand: var(--turquesa-mogai);
+  --color-bg-primary: var(--texto-branco);
+  --color-bg-secondary: var(--turquesa-bem-clara);
+  --color-bg-brand-base: var(--roxa-mogai);
+  --color-bg-brand-soft: var(--azul-mogai);
+  --color-bg-brand-base-hover: var(--color-bg-brand-soft);
+  --color-bg-brand-softest: var(--turquesa-mogai);
+  --color-hometown-main-col: var(--texto-branco);
+}

@@ -8,13 +8,13 @@
 
 /* Previously known as Macaron theme (Pastel light) */
 [data-color-scheme='light'] {
-  --color-macaron-purple: #c8c4dd;
-  --color-macaron-blue: #c8dbee;
-  --color-macaron-green: #dff6eb;
-  --color-macaron-pink: #ffcbcb;
-  --color-macaron-blueberry: #5971ad;
-  --color-macaron-cream: #fffdef;
-  --color-macaron-bilberry: #ad599c;
+  --color-macaron-purple: hsl(250deg, 27%, 82%);
+  --color-macaron-blue: hsl(210deg, 53%, 86%);
+  --color-macaron-green: hsl(151deg, 56%, 92%);
+  --color-macaron-pink: hsl(0deg, 100%, 90%);
+  --color-macaron-blueberry: hsl(223deg, 34%, 51%);
+  --color-macaron-cream: hsl(53deg, 100%, 97%);
+  --color-macaron-bilberry: hsl(312deg, 34%, 51%);
 
   /* TEXT TOKENS */
 
