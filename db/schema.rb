@@ -198,8 +198,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_12_154114) do
     t.boolean "hide_collections"
     t.integer "avatar_storage_schema_version"
     t.integer "header_storage_schema_version"
-    t.integer "suspension_origin"
     t.datetime "sensitized_at", precision: nil
+    t.integer "suspension_origin"
     t.boolean "trendable"
     t.datetime "reviewed_at", precision: nil
     t.datetime "requested_review_at", precision: nil
@@ -708,12 +708,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_12_154114) do
   end
 
   create_table "ip_blocks", force: :cascade do |t|
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.datetime "expires_at", precision: nil
     t.inet "ip", default: "0.0.0.0", null: false
     t.integer "severity", default: 0, null: false
+    t.datetime "expires_at", precision: nil
     t.text "comment", default: "", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["ip"], name: "index_ip_blocks_on_ip", unique: true
   end
 
@@ -1260,9 +1260,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_12_154114) do
     t.bigint "account_id", null: false
     t.bigint "application_id"
     t.bigint "in_reply_to_account_id"
-    t.bigint "poll_id"
     t.datetime "deleted_at", precision: nil
     t.boolean "local_only"
+    t.bigint "poll_id"
     t.string "activity_pub_type"
     t.datetime "edited_at", precision: nil
     t.boolean "trendable"
