@@ -316,10 +316,11 @@ export const DetailedStatus: React.FC<{
       </>
     );
   }
+  const visibilityIcon = status.get("public_in_local") ? 'local' : status.get("visibility");
 
   const visibilityLink = (
     <>
-      ·<VisibilityIcon visibility={status.get('visibility')} />
+      ·<VisibilityIcon visibility={visibilityIcon} />
     </>
   );
 

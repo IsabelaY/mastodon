@@ -20,12 +20,10 @@ $ui-highlight-color: #2b5fd9;
 */
 
 @use 'application';
+@use 'mastodon/tokens/theme/light';
+@use 'mastodon/tokens/theme/dark';
 
 @import 'fonts/press-start';
-
-@mixin gradient-background{
-    background: linear-gradient(to bottom, #fc00ff , #00dbde) !important;
-}
 
 @mixin text-shadow{
     text-shadow: -3px -2px 3px #FF00E0;
@@ -40,10 +38,32 @@ $ui-highlight-color: #2b5fd9;
 }
 
 .form-container{
-    background: $ui-base-color;
+    background: var(--color-bg-primary);
     opacity: 0.8;
 }
 
+
+[data-color-scheme='light'] {
+    @include light.tokens;
+
+    --gradient-background: linear-gradient(to bottom, #fc77ff , #00dbde);
+
+    .drawer__tab{
+        @include text-shadow();
+        color: #111 !important;
+    }
+}
+
+[data-color-scheme='dark'] {
+    @include dark.tokens;
+
+    --gradient-background: linear-gradient(to bottom, #800083 , #008083);
+
+    .drawer__tab{
+        @include text-shadow();
+        color: #fff !important;
+    }
+}
 .columns-area{
     /*background: repeating-linear-gradient(
         45deg,
@@ -52,7 +72,7 @@ $ui-highlight-color: #2b5fd9;
         #000000 10px,
         #465298 20px
       );*/
-      @include gradient-background();
+      background: var(--gradient-background);
 }
 /*html{
     background: repeating-linear-gradient(
@@ -64,11 +84,11 @@ $ui-highlight-color: #2b5fd9;
       ) !important;
 }*/
 body{
-    @include gradient-background();
+    background: var(--gradient-background);
 }
 
 .admin-wrapper{
-    @include gradient-background();
+    background: var(--gradient-background);
 }
 
 .scrollable, .drawer__inner{
@@ -90,11 +110,11 @@ body{
 }
 .content-wrapper{
     @include opacity-setting();
-    background: $ui-base-color;
+    background: var(--color-bg-primary);
 }
 .sidebar-wrapper{
     @include opacity-setting();
-    background: $ui-base-color;
+    background: var(--color-bg-primary);
 }
 .column-header button{
     font-family: 'is-this-vaporwave', cursive !important;
@@ -106,11 +126,6 @@ body{
 }
 .getting_started__wrapper {
     @include corner-rounded();
-}
-
-.drawer__tab{
-    @include text-shadow();
-    color: #ffffff !important;
 }
 
 .drawer__header {

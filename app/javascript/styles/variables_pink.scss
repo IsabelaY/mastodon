@@ -1,12 +1,38 @@
+:root {  // Grey
+  --color-grey-50: hsl(305,20%,97%);
+  --color-grey-100: hsl(305,20%,94%);
+  --color-grey-200: hsl(305,15%,86%);
+  --color-grey-300: hsl(305,17%,74%);
+  --color-grey-400: hsl(305,17%,60%);
+  --color-grey-500: hsl(305,16%,48%);
+  --color-grey-600: hsl(305,17%,39%);
+  --color-grey-700: hsl(305,17%,32%);
+  --color-grey-800: hsl(305,16%,27%);
+  --color-grey-900: hsl(305,14%,15%);
+  --color-grey-950: hsl(305,14%,11%);
+
+  // Main colors
+  --color-indigo-50: hsl(313,100%,97%);
+  --color-indigo-100: hsl(313,100%,94%);
+  --color-indigo-200: hsl(313,96%,89%);
+  --color-indigo-300: hsl(313,96%,82%);
+  --color-indigo-400: hsl(313,91%,74%);
+  --color-indigo-500: hsl(313,85%,67%);
+  --color-indigo-600: hsl(313,76%,59%);
+  --color-indigo-700: hsl(313,59%,51%);
+  --color-indigo-800: hsl(313,49%,41%);
+  --color-indigo-900: hsl(313,43%,34%);
+  --color-indigo-950: hsl(313,41%,20%);
+}
 /*
 --color-black: #000000;
 --color-white: #ffffff;
 $success-green: #79bd9a;
 $error-red: #df405a;
-$classic-base-color: #543351;
-$classic-primary-color: #c699bc;
-$classic-secondary-color: #e8c5e0;
-$classic-highlight-color: #E364C7;
+$classic-base-color: hsl(305,24%,26%);
+$classic-primary-color: hsl(313,28%,69%);
+$classic-secondary-color: hsl(314,43%,84%);
+$classic-highlight-color: hsl(313,69%,64%);
 $ui-base-color: $classic-base-color;
 $ui-primary-color: $classic-primary-color;
 $ui-base-lighter-color: lighten($ui-base-color, 26%);

@@ -1,3 +1,21 @@
 
 @use 'application';
 @use 'variables_pink';
+@use 'mastodon/tokens/theme/light';
+@use 'mastodon/tokens/theme/dark';
+
+.spoiler-input__border {
+  display: none;
+}
+
+[data-color-scheme='light'] {
+    @include light.tokens;
+
+    .colorides_logo {
+      filter: none;
+    }
+}
+
+[data-color-scheme='dark'] {
+    @include dark.tokens;
+}
