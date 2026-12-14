@@ -1,20 +1,27 @@
 @use 'application';
+@use "sass:list";
 
 :root {
   --texto-branco: hsl(0deg, 0%, 97%);
+  --turquesa-extra-clara: hsl(171deg 58% 94%);
+  --roxa-bem-clara: hsl(305,78%,94%);
   --off-white: hsl(0deg, 0%, 93%);
+  --indigo-bem-clara: hsl(254,96%,92%);
   --turquesa-bem-clara: hsl(171deg 78% 87%);
   --cinza-branca: hsl(0deg, 0%, 87%);
-  --cinza-clara: hsl(0deg, 0%, 80%);
+  --cinza-clara: hsl(0deg, 0%, 85%);
+  --azul-clara: hsl(218deg 60% 85%);
   --laranja-aver-clara: hsl(15deg 96% 79%);
   --laranja-clara: hsl(28deg 90% 76%);
-  --azul-clara: hsl(218deg 60% 73%);
   --turquesa-clara: hsl(171deg 58% 66%);
-  --ciano-clara: hsl(185deg 100% 47%);
+  --ciano-clara: hsl(185deg 80% 65%);
   --laranja-escura: hsl(30deg, 73%, 44%); // laranja, cor original #67678e;
   --colorides-base: #5a33b4; // índigo, 45% de luminosidade;
   --indigo-escura: hsl(258deg, 96%, 26%); // índigo, cor original #3a3a50;
+  --azul-escura: hsl(223,75%,20%); 
   --colorides-base-escura: hsl(258deg, 100%, 19%);
+  --roxa-bem-escura: hsl(305,43%,14%);
+  --colorides-base-bem-escura: hsl(258deg, 100%, 9%);
   --cinza-escura: hsl(0deg, 0%, 7%);
 
   // bandeira mogai
@@ -31,61 +38,808 @@
   --indigo-mogai: #754efb; //        hsl(254,96%,65%)
   --roxa-mogai: #bc57b4; //          hsl(305,43%,54%)
 
+  // bandeira mogai, luminosidade alta
+  --vermelha-mogai-clara: hsl(358, 90%, 85%);
+  --laranja-aver-mogai-clara: hsl(17, 93%, 85%);
+  --laranja-mogai-clara: hsl(32, 96%, 85%);
+  --laranja-amar-mogai-clara: hsl(46, 99%, 85%);
+  --amarela-mogai-clara: hsl(58,100%,85%);
+  --verde-lim-mogai-clara: hsl(88,83%,85%);
+  --verde-mogai-clara: hsl(128,99%,85%);
+  --turquesa-mogai-clara: hsl(166,63%,95%);
+  --ciano-mogai-clara: hsl(186,86%,85%);
+  --azul-mogai-clara: hsl(223,75%,85%);
+  --indigo-mogai-clara: hsl(254,96%,85%);
+  --roxa-mogai-clara: hsl(305,43%,85%);
+
+  // bandeira mogai, luminosidade baixa
+  --vermelha-mogai-escura: hsl(358, 90%, 30%);
+  --laranja-aver-mogai-escura: hsl(17, 93%, 30%);
+  --laranja-mogai-escura: hsl(32, 96%, 30%);
+  --laranja-amar-mogai-escura: hsl(46, 69%, 30%);
+  --amarela-mogai-escura: hsl(58,70%,25%);
+  --verde-lim-mogai-escura: hsl(88,83%,25%);
+  --verde-mogai-escura: hsl(128,69%,25%); 
+  --turquesa-mogai-escura: hsl(166,63%,25%);
+  --ciano-mogai-escura: hsl(186,70%,30%);
+  --azul-mogai-escura: hsl(223,75%,30%); 
+  --indigo-mogai-escura: hsl(254,96%,30%);
+  --roxa-mogai-escura: hsl(305,43%,30%); 
+
   // variações vermelhas
-  --vermelha-50: hsl(358deg, 86%, 97%);
-  --vermelha-100: hsl(358deg, 100%, 94%);
-  --vermelha-200: hsl(358deg, 100%, 89%);
-  --vermelha-300: hsl(358deg, 100%, 80%);
-  --vermelha-400: hsl(358deg, 100%, 66%);
-  --vermelha-500: hsl(358deg, 96%, 58%);
-  --vermelha-600: hsl(358deg, 100%, 45%);
-  --vermelha-700: hsl(358deg, 100%, 38%);
-  --vermelha-800: hsl(358deg, 92%, 33%);
-  --vermelha-900: hsl(358deg, 69%, 30%);
-  --vermelha-950: hsl(358deg, 79%, 15%);
+  --color-red-50: hsl(358deg, 86%, 97%);
+  --color-red-100: hsl(358deg, 100%, 94%);
+  --color-red-200: hsl(358deg, 100%, 89%);
+  --color-red-300: hsl(358deg, 100%, 80%);
+  --color-red-400: hsl(358deg, 100%, 66%);
+  --color-red-500: hsl(358deg, 96%, 58%);
+  --color-red-600: hsl(358deg, 100%, 45%);
+  --color-red-700: hsl(358deg, 100%, 38%);
+  --color-red-800: hsl(358deg, 92%, 33%);
+  --color-red-900: hsl(358deg, 69%, 30%);
+  --color-red-950: hsl(358deg, 79%, 15%);
 
   // variações amarelas
-  --amarela-50: hsl(48deg, 100%, 96%);
-  --amarela-100: hsl(48deg, 97%, 89%);
-  --amarela-200: hsl(48deg, 98%, 76%);
-  --amarela-300: hsl(48deg, 100%, 67%);
-  --amarela-400: hsl(48deg, 100%, 52%);
-  --amarela-500: hsl(43deg, 85%, 54%);
-  --amarela-600: hsl(44deg, 80%, 44%);
-  --amarela-700: hsl(45deg, 94%, 38%);
-  --amarela-800: hsl(43deg, 100%, 30%);
-  --amarela-900: hsl(43deg, 91%, 25%);
-  --amarela-950: hsl(43deg, 97%, 14%);
+  --color-yellow-50: hsl(48deg, 100%, 96%);
+  --color-yellow-100: hsl(48deg, 97%, 89%);
+  --color-yellow-200: hsl(48deg, 98%, 76%);
+  --color-yellow-300: hsl(48deg, 100%, 67%);
+  --color-yellow-400: hsl(48deg, 100%, 52%);
+  --color-yellow-500: hsl(43deg, 85%, 54%);
+  --color-yellow-600: hsl(44deg, 80%, 44%);
+  --color-yellow-700: hsl(45deg, 94%, 38%);
+  --color-yellow-800: hsl(43deg, 100%, 30%);
+  --color-yellow-900: hsl(43deg, 91%, 25%);
+  --color-yellow-950: hsl(43deg, 97%, 14%);
 
   // variações verdes
-  --verde-50: hsl(99deg, 76%, 97%);
-  --verde-100: hsl(99deg, 84%, 93%);
-  --verde-200: hsl(99deg, 82%, 85%);
-  --verde-300: hsl(99deg, 81%, 71%);
-  --verde-400: hsl(99deg, 86%, 54%);
-  --verde-500: hsl(99deg, 100%, 39%);
-  --verde-600: hsl(135deg, 100%, 35%);
-  --verde-700: hsl(135deg, 100%, 25%);
-  --verde-800: hsl(135deg, 98%, 20%);
-  --verde-900: hsl(135deg, 73%, 19%);
-  --verde-950: hsl(135deg, 88%, 10%);
+  --color-green-50: hsl(99deg, 76%, 97%);
+  --color-green-100: hsl(99deg, 84%, 93%);
+  --color-green-200: hsl(99deg, 82%, 85%);
+  --color-green-300: hsl(99deg, 81%, 71%);
+  --color-green-400: hsl(99deg, 86%, 54%);
+  --color-green-500: hsl(99deg, 100%, 39%);
+  --color-green-600: hsl(135deg, 100%, 35%);
+  --color-green-700: hsl(135deg, 100%, 25%);
+  --color-green-800: hsl(135deg, 98%, 20%);
+  --color-green-900: hsl(135deg, 73%, 19%);
+  --color-green-950: hsl(135deg, 88%, 10%);
 }
 
-* {
+$lista-mogai-clara: var(--vermelha-mogai-clara), var(--laranja-aver-mogai-clara), var(--laranja-mogai-clara), var(--laranja-amar-mogai-clara), var(--amarela-mogai-clara), var(--verde-lim-mogai-clara), var(--verde-mogai-clara), var(--turquesa-mogai-clara), var(--ciano-mogai-clara), var(--azul-mogai-clara), var(--indigo-mogai-clara), var(--roxa-mogai-clara);
+$lista-mogai-escura: var(--vermelha-mogai-escura), var(--laranja-aver-mogai-escura), var(--laranja-mogai-escura), var(--laranja-amar-mogai-escura), var(--amarela-mogai-escura), var(--verde-lim-mogai-escura), var(--verde-mogai-escura), var(--turquesa-mogai-escura), var(--ciano-mogai-escura), var(--azul-mogai-escura), var(--indigo-mogai-escura), var(--roxa-mogai-escura);
+$lista-mogai-transparente: #f6515622, #f87b4a22, #fba23e22, #fece3322, #fff72922, #9fee4322, #3cfe5722, #58d9ba22, #30ddef22, #5680e722, #754efb22, #bc57b422;
+
+*:not(.poll__input, .filter-subset a), ._comp_form_fields_toggle__toggle::before, .notification__filter-bar button.active::before, .notification__filter-bar a.active::before, .account__section-headline button.active::before, .account__section-headline a.active::before {
   border-radius: 0 !important;
+  border-color: transparent !important;
+}
+
+.compose-form .spoiler-input__border, .with-zig-zag-decoration::after {
+	display: none;
+}
+
+.compose-form .spoiler-input__input {
+  padding: 12px;
+}
+
+span._comp_account_header__avatar, div._comp_account_header__header, .account__avatar, .admin-wrapper, .drawer__inner, .drawer__inner__mastodon, .compose-form__highlightable, .columns-area__panels__main {
+  background: none;
+}
+
+.status__wrapper, .detailed-status__wrapper, ._annual_report_announcement__wrapper {
+  margin-bottom: 6px;
+}
+
+@for $i from 1 through 12 {
+  .notification-request:nth-of-type(12n+#{$i}):hover, .notification-request:nth-of-type(12n+#{$i}):focus {
+    background-color: list.nth($lista-mogai-transparente, $i);
+  }
+  .announcements-list__item:nth-of-type(12n+#{$i}), .filters-list__item:nth-of-type(12n+#{$i}) {
+    background-color: list.nth($lista-mogai-transparente, $i);
+    margin-bottom: 4px;
+  }
+  .batch-table__row:nth-of-type(12n+#{$i}) {
+    background-color: list.nth($lista-mogai-transparente, $i);
+  }
+  .scrollable ._feat_account_edit__section:nth-child(12n+#{$i}) {
+    background-color: list.nth($lista-mogai-transparente, $i);
+    margin-bottom: 4px;
+  }
+}
+
+.admin-wrapper .content :where(h2):not(.heading-medium), .admin-wrapper .content .heading-small {
+  padding: 6px;
+  margin-left: -6px;
+}
+
+.column-settings section h3 {
+  padding: 4px;
+  margin-left: -4px;
+}
+
+.compose-form__poll__select__value {
+  padding: 2px;
+}
+
+.column-header__wrapper.active::before {
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(#f6515677, #f87b4a77, #fba23e77, #fece3377, #fff72977, #9fee4377, #3cfe5777, #58d9ba77, #30ddef77, #5680e777, #754efb77, #bc57b477);
+}
+
+._ui_components_link_footer__list a:hover, ._ui_components_link_footer__list a:focus, ._ui_components_link_footer__list a:active {
+  color: var(--color-text-brand);
 }
 
 [data-color-scheme='dark'] {
-  --color-text-brand: var(--turquesa-mogai); // mudar depois
+  --color-text-brand: var(--ciano-mogai);
+  --color-text-primary: var(--texto-branco);
+  --color-text-secondary: var(--off-white);
+  --color-text-tertiary: var(--cinza-branca);
+  --color-text-disabled: var(--indigo-mogai-clara);
+  --color-text-success: var(--color-green-100);
+  --color-text-error: var(--color-red-200);
+  --color-bg-primary: var(--colorides-base-escura);
+  --color-bg-secondary: var(--cinza-escura);
+  --color-bg-brand-base: var(--colorides-base);
+  --color-bg-brand-soft: var(--indigo-mogai);
+  --color-bg-brand-base-hover: var(--color-bg-brand-soft);
+  --color-bg-brand-softest: var(--azul-mogai-escura);
+  --color-hometown-main-col: var(--cinza-escura);
+  --color-border-primary: var(--turquesa-mogai);
+  .compose-form__submit {
+    --color-bg-brand-base: var(--indigo-mogai);
+    --color-bg-brand-base-hover: var(--indigo-escura);
+  }
+  .ui, body.admin {
+    background-color: #eee;
+    background-image: url("../images/background/fundo_quad_escuro.png");
+    background-size: contain;
+    background-attachment: fixed;
+  }
+  .admin-wrapper .callout .icon {
+    background-color: var(--amarela-mogai-escura);
+  }
+  .admin-wrapper .content :where(h2):not(.heading-medium), .admin-wrapper .content .heading-small {
+    background-color: var(--indigo-escura);
+    color: var(--indigo-mogai-clara);
+  }
+  .admin-wrapper .content-wrapper, .admin-wrapper .sidebar nav, .column > .scrollable, .account__section-headline {
+    background-color: hsl(258deg 100% 19% / 80%);
+  }
+  .column-header__collapsible, .column-header__select-row {
+    background-color: var(--colorides-base-escura);
+  }
+  .notification__filter-bar, .column-header, .column-back-button {
+    background-color: var(--colorides-base);
+  }
+  .admin-wrapper .sidebar ul ul .simple-navigation-active-leaf a {
+    background: var(--colorides-base);
+  }
+  .admin-wrapper .sidebar ul .simple-navigation-active-leaf a {
+    color: var(--texto-branco);
+  }
+  .sidebar li :has(a.selected) {
+    background-color: var(--colorides-base-escura);
+  }
+  .sidebar li.selected {
+    background-color: var(--indigo-mogai-escura);
+  }
+  .sidebar a:hover, .sidebar a:focus {
+    background-color: var(--ciano-mogai-escura);
+  }
+  .sidebar li a:not(.selected, :hover, :focus) {
+    color: var(--indigo-mogai-clara);
+  }
+  .batch-table__toolbar {
+    background-color: var(--indigo-escura);
+  }
+  .flash-message {
+    background: var(--colorides-base);
+    color: var(--texto-branco);
+  }
+  .flash-message.notice {
+    background: var(--color-green-900);
+    color: var(--color-green-100);
+    border-width: 0;
+  }
+  kbd {
+    background: var(--cinza-escura);
+    color: var(--turquesa-mogai);
+  }
+  .form-section {
+    background: var(--colorides-base-bem-escura);
+  }
+  .input-copy {
+    background: var(--colorides-base);
+  }
+  .input-copy button, .column-header .button {
+    background: var(--colorides-base-bem-escura);
+    color: var(--ciano-mogai);
+  }
+  .input-copy button:focus, .input-copy button:hover, .column-header .button:hover, .column-header .button:focus {
+    background: var(--ciano-mogai-escura);
+    color: var(--texto-branco);
+  }
+  #account_attribution_domains:not(:hover, :focus, :active) {
+    background-color: var(--colorides-base-escura);
+  }
+  ._feat_account_edit__editButton.button:active, ._feat_account_edit__editButton.button:focus, ._feat_account_edit__editButton.button:hover {
+    background-color: var(--ciano-mogai-escura);
+  }
+  ._feat_account_edit__editButton.button, ._feat_account_edit__imageButton {
+    background-color: var(--colorides-base);
+  }
+  .compose-form__actions .icon-button:hover, .compose-form__actions .icon-button:focus, .compose-form__actions .icon-button:active {
+    background-color: var(--ciano-mogai-escura);
+    color: var(--texto-branco);
+  }
+  .compose-form__actions .icon-button.active {
+    color: var(--texto-branco);
+    background-color: var(--colorides-base);
+  }
+  .follow_requests-unlocked_explanation, .switch-to-advanced {
+    background-color: var(--color-yellow-950);
+  }
+  @for $i from 1 through 12 {
+    .drawer__header .drawer__tab:nth-child(12n + #{$i}):hover, .drawer__header .drawer__tab:nth-child(12n + #{$i}):focus {
+      background-color: list.nth($lista-mogai-escura, $i); // não sei se funciona para número 12, mas duvido que adicionem tantos ícones no menu
+    }
+  }
+  .search__input, .compose-form .autosuggest-textarea__textarea, .compose-form .spoiler-input__input {
+    background: var(--colorides-base-escura);
+    border-color: transparent;
+  }
+  .status__quote {
+    background: var(--colorides-base);
+  }
+  .content-warning {
+    background: var(--laranja-mogai-escura);
+  }
+  .content-warning .link-button {
+    color: var(--laranja-mogai-escura);
+  }
+  .compose-form__poll__select__value {
+    background-color: var(--colorides-base);
+  }
+  .dialog-modal {
+    background: var(--azul-mogai-escura);
+  }
+  .dialog-modal__header {
+    background: var(--azul-mogai-escura);
+    color: var(--turquesa-mogai);
+  }
+  .safety-action-modal__top, .safety-action-modal__bottom {
+    background-color: var(--azul-mogai-escura);
+  }
+  .safety-action-modal__status {
+    background-color: var(--colorides-base-escura);
+  }
+  .safety-action-modal__header__icon {
+    color: var(--verde-lim-mogai);
+    background-color: transparent;
+  }
+  @for $i from 1 through 12 {
+    .navigation-panel__menu li:not([role="separator"], .navigation-panel__sign-in-banner):nth-of-type(12n+#{$i}):hover, .navigation-panel__menu li:not([role="separator"], .navigation-panel__sign-in-banner):nth-of-type(12n+#{$i}):focus {
+      background-color: list.nth($lista-mogai-escura, $i);
+    }
+  }
+  .load-gap {
+    background-color: var(--colorides-base-escura);
+  }
+  .display-name__account {
+    color: var(--turquesa-mogai);
+  }
+  .button-secondary {
+    background-color: var(--ciano-mogai-escura);
+    color: var(--ciano-mogai-clara);
+  }
+  .button.button-secondary:active, .button.button-secondary:focus, .button.button-secondary:hover {
+    background-color: var(--indigo-mogai-escura);
+    color: var(--indigo-mogai-clara);
+  }
+  .button.button-secondary.button--destructive:active, .button.button-secondary.button--destructive:focus, .button.button-secondary.button--destructive:hover {
+    background-color: var(--vermelha-mogai-escura);
+    color: var(--color-red-50);
+  }
+  .icon-button:hover, .icon-button:active, .icon-button:focus-visible {
+    background-color: var(--ciano-mogai-escura);
+  }
+  button._feat_account_timeline__filtersWrapper {
+    color: var(--ciano-mogai);
+  }
+  ._feat_account_timeline__filterOverlay {
+    color: var(--texto-branco);
+    background-color: var(--azul-mogai-escura);
+  }
+  ._comp_account_header__badges ._comp_badge__default {
+    background-color: var(--laranja-aver-mogai-escura);
+  }
+  ._comp_mini_card__card {
+    background-color: var(--colorides-base);
+  }
+  ._comp_tab_list__tab {
+    color: var(--texto-branco);
+  }
+  
+  ._comp_tab_list__tab:not(.active):is(:hover, :focus), .notification__filter-bar button:is(:hover, :focus) {
+    background-color: var(--ciano-mogai-escura);
+    color: var(--ciano-mogai-clara);
+  }
+  
+  ._comp_tab_list__tab.active {
+    background-color: var(--colorides-base);
+    color: var(--turquesa-mogai);
+  }
+  
+  ._comp_tab_list__withSpaceAndBorder{
+    background-color: var(--colorides-base-escura);
+  }
+  ._comp_tags__tag {
+    color: var(--turquesa-mogai-clara);
+    background-color: var(--turquesa-mogai-escura);
+  }
+  
+  ._comp_tags__tag:is(:hover, :focus) {
+    color: var(--indigo-mogai-clara);
+    background-color: var(--indigo-mogai-escura);
+  }
+  .navigation-panel__menu li:nth-child(12):hover, .navigation-panel__menu li:nth-child(12n):focus {
+    background-color: var(--roxa-mogai-escura);
+  }
+  .text-btn {
+    color: var(--ciano-mogai);
+  }
+  ._comp_account_header__handleHelpButton {
+    color: var(--turquesa-mogai);
+  }
+  .search__input:focus {
+    background-color: var(--verde-lim-mogai-escura);
+    outline-color: var(--color-green-500);
+  }
+  .compose-form .spoiler-input__input {
+    color: var(--amarela-mogai);
+  }
+  .dropdown-button {
+    background-color: var(--colorides-base-escura);
+    color: var(--ciano-mogai);
+    border-color: transparent;
+  }
+  .dropdown-button:hover, .dropdown-button:focus {
+    background-color: var(--ciano-mogai-escura);
+    color: var(--texto-branco);
+  }
+  .dropdown-menu {
+    background-color: var(--azul-mogai-escura);
+  }
+  .dropdown-menu__item a:focus:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item a:hover:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item a:active:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:focus:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:hover:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:active:where(:not(:disabled):not([aria-disabled="true"])) {
+    background-color: var(--ciano-mogai-escura);
+  }
+  ._comp_form_fields_toggle__toggle {
+    background: var(--turquesa-mogai-escura);
+  }
+  ._comp_form_fields_toggle__input:checked + ._comp_form_fields_toggle__toggle {
+    background: var(--turquesa-mogai);
+  }
+  .privacy-dropdown__option:focus .privacy-dropdown__option__content, .privacy-dropdown__option:focus .privacy-dropdown__option__content strong, .privacy-dropdown__option:focus .privacy-dropdown__option__additional, .privacy-dropdown__option:focus .visibility-dropdown__option__content, .privacy-dropdown__option:focus .visibility-dropdown__option__content strong, .privacy-dropdown__option:focus .visibility-dropdown__option__additional, .privacy-dropdown__option.active .privacy-dropdown__option__content, .privacy-dropdown__option.active .privacy-dropdown__option__content strong, .privacy-dropdown__option.active .privacy-dropdown__option__additional, .privacy-dropdown__option.active .visibility-dropdown__option__content, .privacy-dropdown__option.active .visibility-dropdown__option__content strong, .privacy-dropdown__option.active .visibility-dropdown__option__additional, .visibility-dropdown__option:focus .privacy-dropdown__option__content, .visibility-dropdown__option:focus .privacy-dropdown__option__content strong, .visibility-dropdown__option:focus .privacy-dropdown__option__additional, .visibility-dropdown__option:focus .visibility-dropdown__option__content, .visibility-dropdown__option:focus .visibility-dropdown__option__content strong, .visibility-dropdown__option:focus .visibility-dropdown__option__additional, .visibility-dropdown__option.active .privacy-dropdown__option__content, .visibility-dropdown__option.active .privacy-dropdown__option__content strong, .visibility-dropdown__option.active .privacy-dropdown__option__additional, .visibility-dropdown__option.active .visibility-dropdown__option__content, .visibility-dropdown__option.active .visibility-dropdown__option__content strong, .visibility-dropdown__option.active .visibility-dropdown__option__additional {
+    color: var(--texto-branco);
+  }
+  .privacy-dropdown__option.active, .visibility-dropdown__option.active {
+    background: var(--colorides-base);
+    color: var(--texto-branco);
+  }
+  .privacy-dropdown__option:focus, .visibility-dropdown__option:focus, .privacy-dropdown__option:hover, .visibility-dropdown__option:hover {
+    background: var(--ciano-mogai-escura);
+    color: var(--texto-branco);
+  }
+  
+  .privacy-dropdown__option.active:focus, .visibility-dropdown__option.active:focus, .privacy-dropdown__option.active:hover, .visibility-dropdown__option.active:hover {
+    background: var(--turquesa-mogai-escura);
+    color: var(--texto-branco);
+  }
+  .column-settings section h3 {
+    background-color: var(--colorides-base);
+  }
+  .icon-button.active {
+    --default-icon-color: var(--verde-lim-mogai);
+    --hover-icon-color: var(--ciano-mogai);
+    background-color: var(--colorides-base);
+  }
+  .load-more:is(button):hover, .load-more:is(button):focus {
+    background-color: var(--ciano-mogai-escura);
+  }
+  .edit-indicator {
+    background-color: var(--colorides-base);
+  }
+  .compose-form__warning {
+    background-color: var(--color-yellow-950);
+  }
+  .notification-group--relationships-severance-event .notification-group__icon {
+    color: var(--vermelha-mogai);
+  }
+  .notification-group--admin-report .notification-group__icon {
+    color: var(--laranja-aver-mogai);
+  }
+  .notification-group--admin-sign-up .notification-group__icon {
+    color: var(--laranja-mogai);
+  }
+  .notification-group--favourite .notification-group__icon {
+    color: var(--laranja-amar-mogai);
+  }
+  
+  .notification-group--moderation-warning .notification-group__icon {
+    color: var(--amarela-mogai);
+  } // não testada
+  
+  .notification-group--reblog .notification-group__icon {
+    color: var(--verde-lim-mogai);
+  }
+  .notification-group--follow .notification-group__icon {
+    color: var(--verde-mogai);
+  }
+  .notification-group--follow-request .notification-group__icon {
+    color: var(--turquesa-mogai);
+  }
+  .filtered-notifications-banner {
+    background-color: var(--colorides-base-escura);
+  }
+  .detailed-status__wrapper-public {
+    background-color: list.nth($lista-mogai-transparente, 8);
+  }
+  .detailed-status__wrapper-unlisted {
+    background-color: list.nth($lista-mogai-transparente, 10);
+  }
+  .detailed-status__wrapper-unlisted:has(.icon.icon-users) {
+    background-color: list.nth($lista-mogai-transparente, 9);
+  }
+  .detailed-status__wrapper-private {
+    background-color: list.nth($lista-mogai-transparente, 11);
+  }
+  .detailed-status__wrapper-direct, .detailed-status__wrapper-direct .detailed-status, .detailed-status__wrapper-direct .detailed-status__action-bar {
+    background-color: list.nth($lista-mogai-transparente, 12);
+  }
+  .status__wrapper-direct, .notification-ungrouped--direct, .notification-group--direct, .notification-group--annual-report {
+    background-color: var(--roxa-mogai-escura);
+  }
+  .notification-group__main__status {
+    background-color: var(--indigo-escura);
+  }
+  .poll__option.editable .poll__input:active, .poll__option.editable .poll__input:focus, .poll__option.editable .poll__input:hover, .poll__option.disabled .poll__input:active, .poll__option.disabled .poll__input:focus, .poll__option.disabled .poll__input:hover {
+    background-color: var(--turquesa-mogai);
+    border-color: transparent;
+  }
+  .poll__option.editable .poll__input {
+    background-color: #000;
+  }
+  .language-dropdown__dropdown__results__item:active, .language-dropdown__dropdown__results__item:hover, .language-dropdown__dropdown__results__item:focus {
+    background-color: var(--ciano-mogai-escura);
+  }
+  .status__wrapper-direct .status__prepend, .status__wrapper-direct .notification-ungrouped__header, .notification-ungrouped--direct .status__prepend, .notification-ungrouped--direct .notification-ungrouped__header {
+    color: var(--turquesa-mogai);
+  }
+  .language-dropdown__dropdown .emoji-mart-scroll, .language-dropdown__dropdown .emoji-mart-search, .emoji-mart-bar:first-child, .emoji-mart-scroll, .emoji-mart-search {
+    background-color: var(--azul-mogai-escura);
+  }
+  .language-dropdown__dropdown .emoji-mart-search input {
+    background-color: var(--cinza-escura);
+  }
+  .emoji-mart-category .emoji-mart-emoji:hover::before {
+    background-color: var(--ciano-mogai);
+  }
+  .emoji-mart-anchor:hover, .emoji-mart-anchor:focus {
+    color: var(--ciano-mogai);
+  }
+  .emoji-mart-anchor-selected {
+    color: var(--turquesa-mogai);
+  }
+  .emoji-mart-anchor-bar {
+    background-color: var(--turquesa-mogai);
+  }
+  .emoji-picker-dropdown__modifiers:is(:hover, :focus) {
+    background-color: var(--ciano-mogai);
+  }
+  .status-card {
+    background-color: var(--colorides-base);
+  }
+  .status-card:hover, .status-card:focus {
+    background-color: var(--ciano-mogai-escura);
+  }
+  .more-from-author {
+    background-color: var(--azul-mogai-escura);
+  }
+  a.status-card:hover .status-card__title, a.status-card:hover .status-card__host, a.status-card:hover .status-card__author, a.status-card:hover .status-card__description, a.status-card:focus .status-card__title, a.status-card:focus .status-card__host, a.status-card:focus .status-card__author, a.status-card:focus .status-card__description, a.status-card:active .status-card__title, a.status-card:active .status-card__host, a.status-card:active .status-card__author, a.status-card:active .status-card__description {
+    color: var(--ciano-mogai-clara);
+  }
+  .admin-wrapper .content__heading__tabs a:hover, .admin-wrapper .content__heading__tabs a:focus, .admin-wrapper .content__heading__tabs a:active {
+    background-color: var(--ciano-mogai-escura);
+  }
 }
 
 [data-color-scheme='light'] {
-  --color-text-brand: var(--turquesa-mogai);
+  --color-text-brand: var(--roxa-mogai-escura);
+  --color-text-secondary: var(--azul-mogai-escura);
+  --color-text-tertiary: hsl(223,65%,40%);
+  --color-text-success: var(--color-green-700);
+  --color-text-error: var(--color-red-700);
   --color-bg-primary: var(--texto-branco);
-  --color-bg-secondary: var(--turquesa-bem-clara);
+  --color-bg-secondary: var(--azul-clara);
   --color-bg-brand-base: var(--roxa-mogai);
-  --color-bg-brand-soft: var(--azul-mogai);
+  --color-bg-brand-soft: var(--indigo-mogai);
   --color-bg-brand-base-hover: var(--color-bg-brand-soft);
-  --color-bg-brand-softest: var(--turquesa-mogai);
+  --color-bg-brand-softest: var(--indigo-bem-clara);
   --color-hometown-main-col: var(--texto-branco);
+  .compose-form__submit {
+    --color-bg-brand-base: var(--indigo-mogai);
+    --color-bg-brand-base-hover: var(--indigo-escura);
+  }
+  .ui, body.admin {
+    background-color: #eee;
+    background-image: url("../images/background/fundo_quad_claro.png");
+    background-size: contain;
+    background-attachment: fixed;
+  }
+  .admin-wrapper .callout .icon {
+    background-color: var(--amarela-mogai-clara);
+  }
+  .admin-wrapper .sidebar ul ul .simple-navigation-active-leaf a {
+    background: var(--turquesa-extra-clara);
+  }
+  .admin-wrapper .sidebar ul .simple-navigation-active-leaf a {
+    color: #000;
+  }
+  .admin-wrapper .content :where(h2):not(.heading-medium), .admin-wrapper .content .heading-small {
+    background-color: var(--roxa-bem-clara);
+    color: var(--roxa-mogai-escura);
+  }
+  .admin-wrapper .content-wrapper, .admin-wrapper .sidebar nav, .column > .scrollable, .account__section-headline {
+    background-color: hsl(0deg 0% 97% / 70%);
+  }
+  .column-header__collapsible, .column-header__select-row {
+    background-color: var(--roxa-bem-clara);
+  }
+  .notification__filter-bar, .column-header, .column-back-button {
+    background-color: var(--roxa-mogai-clara);
+  }
+  .sidebar li :has(a.selected) {
+    background-color: var(--turquesa-bem-clara);
+  }
+  .sidebar li.selected {
+    background-color: var(--turquesa-clara);
+  }
+  .sidebar a:hover, .sidebar a:focus {
+    background-color: var(--ciano-clara);
+  }
+  .sidebar a.selected:hover, .sidebar a.selected:focus {
+    color: var(--colorides-base);
+  }
+  .colorides_logo {
+    filter: none;
+  }
+  .batch-table__toolbar {
+    background-color: var(--cinza-branca);
+  }
+  .flash-message {
+    background: var(--turquesa-bem-clara);
+    color: var(--cinza-escura);
+    border-width: 0;
+  }
+  kbd {
+    background: var(--texto-branco);
+    color: var(--colorides-base);
+  }
+  .form-section {
+    background-color: var(--cinza-branca);
+  }
+  .compose-form__actions .icon-button:hover, .compose-form__actions .icon-button:focus, .compose-form__actions .icon-button:active {
+    background-color: var(--ciano-mogai-clara);
+    color: #000;
+  }
+  .compose-form__actions .icon-button.active {
+    color: var(--indigo-mogai-escura);
+    background-color: var(--roxa-mogai-clara);
+  }
+  .status-card {
+    background-color: var(--cinza-branca);
+  }
+  
+  .status-card:hover, .status-card:focus {
+    background-color: var(--ciano-mogai-clara);
+  }
+  @for $i from 1 through 12 {
+    .drawer__header .drawer__tab:nth-child(12n + #{$i}):hover, .drawer__header .drawer__tab:nth-child(12n + #{$i}):focus {
+      background-color: list.nth($lista-mogai-clara, $i); // não sei se funciona para número 12, mas duvido que adicionem tantos ícones no menu
+      color: #000;
+    }
+  }
+  .search__input, .compose-form .autosuggest-textarea__textarea, .compose-form .spoiler-input__input {
+    background: var(--texto-branco);
+    border-color: transparent;
+  }
+  .status__quote {
+    background: var(--off-white);
+  }
+  .content-warning {
+    background: var(--laranja-mogai-clara);
+  }
+  .content-warning .link-button {
+    color: var(--laranja-mogai-escura);
+  }
+  .dialog-modal {
+    background: var(--roxa-bem-clara);
+  }
+  .dialog-modal__header {
+    background: var(--roxa-mogai-clara);
+  }
+  @for $i from 1 through 12 {
+    .navigation-panel__menu li:not([role="separator"], .navigation-panel__sign-in-banner):nth-of-type(12n+#{$i}):hover, .navigation-panel__menu li:not([role="separator"], .navigation-panel__sign-in-banner):nth-of-type(12n+#{$i}):focus {
+      background-color: list.nth($lista-mogai-clara, $i);
+    }
+  }
+  .load-gap {
+    background-color: var(--off-white);
+  }
+  .display-name__account {
+    color: var(--turquesa-mogai-escura);
+  }
+  .button-secondary {
+    background-color: var(--ciano-mogai-clara);
+    color: var(--ciano-mogai-escura);
+  }
+  .button.button-secondary:active, .button.button-secondary:focus, .button.button-secondary:hover {
+    background-color: var(--indigo-mogai-clara);
+    color: var(--indigo-mogai-escura);
+  }
+  .button.button-secondary.button--destructive:active, .button.button-secondary.button--destructive:focus, .button.button-secondary.button--destructive:hover {
+    background-color: var(--vermelha-mogai-clara);
+    color: var(--color-red-950);
+  }
+  .icon-button:hover, .icon-button:active, .icon-button:focus-visible {
+    background-color: var(--ciano-mogai-clara);
+  }
+  ._comp_account_header__badges ._comp_badge__default {
+    background-color: var(--laranja-aver-mogai-clara);
+  }
+  ._comp_mini_card__card {
+    background-color: var(--roxa-bem-clara);
+  }
+  ._comp_tab_list__tab {
+    color: var(--azul-mogai-escura);
+  }
+  
+  ._comp_tab_list__tab:not(.active):is(:hover, :focus), .notification__filter-bar button:is(:hover, :focus) {
+    background-color: var(--ciano-mogai-clara);
+    color: var(--ciano-mogai-escura);
+  }
+  
+  ._comp_tab_list__tab.active {
+    background-color: var(--roxa-mogai-clara);
+    color: #000;
+  }
+  
+  ._comp_tab_list__withSpaceAndBorder{
+    background-color: var(--off-white);
+  }
+  ._comp_tags__tag {
+    color: var(--turquesa-mogai-escura);
+    background-color: var(--turquesa-mogai-clara);
+  }
+  
+  ._comp_tags__tag:is(:hover, :focus) {
+    color: var(--indigo-mogai-escura);
+    background-color: var(--indigo-mogai-clara);
+  }
+  .navigation-panel__menu li:nth-child(12):hover, .navigation-panel__menu li:nth-child(12n):focus {
+    background-color: var(--roxa-mogai-clara);
+  }
+  .search__input:focus {
+    background-color: var(--verde-lim-mogai-clara);
+    outline-color: var(--color-green-500);
+  }
+  .compose-form .spoiler-input__input {
+    color: var(--vermelha-mogai-escura);
+  }
+  .dropdown-button {
+    background-color: var(--texto-branco);
+    color: var(--azul-mogai-escura);
+    border-color: transparent;
+  }
+  .dropdown-button:hover, .dropdown-button:focus {
+    background-color: var(--ciano-mogai-clara);
+  }
+  .dropdown-menu__item a:focus:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item a:hover:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item a:active:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:focus:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:hover:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:active:where(:not(:disabled):not([aria-disabled="true"])) {
+    background-color: var(--ciano-mogai-clara);
+  }
+  ._comp_form_fields_toggle__toggle {
+    background: var(--roxa-mogai-clara);
+  }
+  .privacy-dropdown__option:focus .privacy-dropdown__option__content, .privacy-dropdown__option:focus .privacy-dropdown__option__content strong, .privacy-dropdown__option:focus .privacy-dropdown__option__additional, .privacy-dropdown__option:focus .visibility-dropdown__option__content, .privacy-dropdown__option:focus .visibility-dropdown__option__content strong, .privacy-dropdown__option:focus .visibility-dropdown__option__additional, .privacy-dropdown__option.active .privacy-dropdown__option__content, .privacy-dropdown__option.active .privacy-dropdown__option__content strong, .privacy-dropdown__option.active .privacy-dropdown__option__additional, .privacy-dropdown__option.active .visibility-dropdown__option__content, .privacy-dropdown__option.active .visibility-dropdown__option__content strong, .privacy-dropdown__option.active .visibility-dropdown__option__additional, .visibility-dropdown__option:focus .privacy-dropdown__option__content, .visibility-dropdown__option:focus .privacy-dropdown__option__content strong, .visibility-dropdown__option:focus .privacy-dropdown__option__additional, .visibility-dropdown__option:focus .visibility-dropdown__option__content, .visibility-dropdown__option:focus .visibility-dropdown__option__content strong, .visibility-dropdown__option:focus .visibility-dropdown__option__additional, .visibility-dropdown__option.active .privacy-dropdown__option__content, .visibility-dropdown__option.active .privacy-dropdown__option__content strong, .visibility-dropdown__option.active .privacy-dropdown__option__additional, .visibility-dropdown__option.active .visibility-dropdown__option__content, .visibility-dropdown__option.active .visibility-dropdown__option__content strong, .visibility-dropdown__option.active .visibility-dropdown__option__additional {
+    color: #000;
+  }
+  .privacy-dropdown__option.active, .visibility-dropdown__option.active {
+    background: var(--turquesa-mogai);
+    color: #000;
+  }
+  
+  .privacy-dropdown__option:focus, .visibility-dropdown__option:focus, .privacy-dropdown__option:hover, .visibility-dropdown__option:hover {
+    background: var(--ciano-clara);
+    color: #000;
+  }
+  
+  .privacy-dropdown__option.active:focus, .visibility-dropdown__option.active:focus, .privacy-dropdown__option.active:hover, .visibility-dropdown__option.active:hover {
+    background: var(--ciano-mogai-clara);
+    color: #000;
+  }
+  .column-settings section h3 {
+    background-color: var(--turquesa-mogai-clara);
+  }
+  .icon-button.active {
+    --default-icon-color: var(--verde-lim-mogai-escura);
+    --hover-icon-color: var(--ciano-mogai-escura);
+    background-color: var(--verde-lim-mogai-clara);
+  }
+  .notification-group--relationships-severance-event .notification-group__icon {
+    color: var(--vermelha-mogai-escura);
+  }
+  .notification-group--admin-report .notification-group__icon {
+    color: var(--laranja-aver-mogai-escura);
+  }
+  .notification-group--admin-sign-up .notification-group__icon {
+    color: var(--laranja-mogai-escura);
+  }
+  .notification-group--favourite .notification-group__icon {
+    color: var(--laranja-amar-mogai-escura);
+  }
+  
+  .notification-group--moderation-warning .notification-group__icon {
+    color: var(--amarela-mogai-escura);
+  } // não testada
+  .notification-group--reblog .notification-group__icon {
+    color: var(--verde-lim-mogai-escura);
+  }
+  .notification-group--follow .notification-group__icon {
+    color: var(--verde-mogai-escura);
+  }
+  .notification-group--follow-request .notification-group__icon {
+    color: var(--turquesa-mogai-escura);
+  }
+  .filtered-notifications-banner {
+    background-color: var(--off-white);
+  }
+  .detailed-status__wrapper-public {
+    background-color: list.nth($lista-mogai-transparente, 10);
+  }
+  .detailed-status__wrapper-unlisted {
+    background-color: list.nth($lista-mogai-transparente, 9);
+  }
+  .detailed-status__wrapper-unlisted:has(.icon.icon-users) {
+    background-color: list.nth($lista-mogai-transparente, 8);
+  }
+  .detailed-status__wrapper-private {
+    background-color: list.nth($lista-mogai-transparente, 11);
+  }
+  .detailed-status__wrapper-direct, .detailed-status__wrapper-direct .detailed-status, .detailed-status__wrapper-direct .detailed-status__action-bar {
+    background-color: list.nth($lista-mogai-transparente, 12);
+  }
+  .status__wrapper-direct, .notification-ungrouped--direct, .notification-group--direct, .notification-group--annual-report {
+    background-color: var(--roxa-mogai-clara);
+  }
+  .notification-group__main__status {
+    background-color: var(--cinza-branca);
+  }
+  .poll__option.editable .poll__input:active, .poll__option.editable .poll__input:focus, .poll__option.editable .poll__input:hover, .poll__option.disabled .poll__input:active, .poll__option.disabled .poll__input:focus, .poll__option.disabled .poll__input:hover {
+    background-color: var(--roxa-mogai);
+    border-color: transparent;
+  }
+  
+  .poll__option.editable .poll__input {
+    background-color: #fff;
+  }
+  ._feat_annual_report_index__navItemBadge {
+    background-color: var(--turquesa-mogai-clara);
+  }
+  .status__content a {
+    color: var(--ciano-mogai-escura);
+  }
 }
+
