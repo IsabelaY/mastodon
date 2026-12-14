@@ -35,10 +35,14 @@
     @include light.tokens;
 
     --color-bg-brand-base: var(--color-indigo-300);
-    --color-text-status-links: var(--color-indigo-800);
+    --color-text-status-links: var(--color-indigo-900);
 
     .colorides_logo {
       filter: none;
+    }
+
+    .link-button, .status__wrapper-direct .status__prepend, .status__wrapper-direct .notification-ungrouped__header, .notification-ungrouped--direct .status__prepend, .notification-ungrouped--direct .notification-ungrouped__header {
+      color: var(--color-indigo-950);
     }
 
     .ui {
@@ -54,9 +58,6 @@
         background: #e0f4eb;
     }
 
-    .search__input, .announcements, .status.status-direct:not(.read) {
-        background: #eff9f5;
-    }
 
   // borda em botões de reação de anúncios e avisos de conteúdo, pra aumentar visibilidade
   .reply-indicator__content .status__content__spoiler-link, .status__content .status__content__spoiler-link, .reactions-bar__item {
@@ -360,6 +361,10 @@
   }
   .language-dropdown__dropdown__results__item:focus, .language-dropdown__dropdown__results__item.active {
     color: var(--color-indigo-950);
+  }
+
+  .icon-button.active {
+    color: var(--color-indigo-900);
   }
 }
 
