@@ -206,7 +206,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     color: var(--indigo-mogai-clara);
   }
   .admin-wrapper .content-wrapper, .admin-wrapper .sidebar nav, .column > .scrollable, .account__section-headline {
-    background-color: hsl(258deg 100% 19% / 80%);
+    background-color: rgba(23, 9, 65, 0.7);
   }
   .column-header__collapsible, .column-header__select-row {
     background-color: var(--colorides-base-escura);
@@ -298,7 +298,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     background: var(--laranja-mogai-escura);
   }
   .content-warning .link-button {
-    color: var(--laranja-mogai-escura);
+    color: var(--laranja-mogai-clara);
   }
   .compose-form__poll__select__value {
     background-color: var(--colorides-base);

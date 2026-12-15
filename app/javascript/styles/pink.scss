@@ -4,16 +4,62 @@
 @use 'mastodon/tokens/theme/light';
 @use 'mastodon/tokens/theme/dark';
 
-.spoiler-input__border {
+.spoiler-input__border, .with-zig-zag-decoration::after {
   display: none;
 }
 
-[data-color-scheme='light'] {
-    @include light.tokens;
+.emoji-mart-category .emoji-mart-emoji:hover::before {
+  background-color: var(--color-indigo-400);
+}
 
-    .colorides_logo {
-      filter: none;
-    }
+[data-color-scheme='light'] {
+  @include light.tokens;
+
+  .colorides_logo {
+    filter: none;
+  }
+
+  .ui, body.admin {
+    background-color: var(--color-bg-brand-softest);
+    background-image: url("../images/background/fundo_rosa_bolinhas.png");
+    background-position: 100% 100%;
+    background-attachment: fixed;
+    background-size: contain;
+  }
+
+  .flash-message {
+    background-color: rgba(243,216,227, 0.2);
+  }
+
+  .admin-wrapper .sidebar ul a:hover, .admin-wrapper .sidebar ul a:focus, .column-link:hover, .column-link:active, .column-link:focus-visible, .navigation-panel__list-panel__header .icon-button:hover, .navigation-panel__list-panel__header .icon-button:focus {
+    background-color: rgb(243,216,227);
+    border-radius: 4px 0 0 4px;
+  }
+  
+  .column > .scrollable, .admin-wrapper .content-wrapper, .drawer__header, .column-header__wrapper, .notification__filter-bar, .account__section-headline, .column-back-button {
+    background: var(--color-grey-50);
+  }
+
+  .drawer__pager {
+    border-color: transparent;
+  }
+  
+  .drawer__inner, .drawer__inner__mastodon {
+    background: transparent;
+  }
+  .admin-wrapper .sidebar ul .simple-navigation-active-leaf a {
+    background-color: var(--color-grey-50);
+    color: var(--color-text-brand);
+    border-radius: 4px 0 0 4px;
+  }
+
+  ._feat_annual_report_index__navItemBadge {
+    background-color: var(--color-indigo-300);
+  }
+
+  ._comp_badge__default {
+    background-color: #fff;
+  }
 }
 
 [data-color-scheme='dark'] {
