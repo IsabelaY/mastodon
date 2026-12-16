@@ -1,0 +1,18 @@
+pt-BR:
+  about:
+    about_hashtag_html: Estas são publicações Públicas com a hashtag <strong>#%{hashtag}</strong>. Você pode interagir com elas se você tiver uma conta no fediverso.
+    about_mastodon_html: Hometown é adaptado do Mastodon, uma rede social descentralizada sem anúncios, sem intervenções corporativas e design ético.
+  admin:
+    settings:
+      hometown:
+        preamble: Estas configurações do site são providenciadas a você pelo Hometown. Como administradore, você deve pensar com cuidado sobre o que quer para cada configuração, já que elas terão impacto em moldar sua comunidade.
+        privacy: Privacidade
+        title: Hometown
+  errors:
+    noscript_html: Para usar a aplicação web, por favor, ative o JavaScript. Alternativamente, tente um dos <a href="%{apps_path}">aplicativos</a> que funcionam com Hometown/Mastodon para sua plataforma.
+  statuses:
+    local_only: Não federado
+    open_in_web: Abrir na web
+  statuses_cleanup:
+    keep_local: Manter brilhos não federados
+    keep_local_hint: Não apaga nenhum de seus brilhos não federados

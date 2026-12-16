@@ -2231,10 +2231,9 @@ en:
     default: Colorides
     contrast: Mastodon (High contrast)
     colorwave: Colorwave
+    hometown-pastel: Hometown Pastel
     mastodon-light: Mastodon (Light)
     mastodon: Mastodon (Dark)
-    macaron: Macaron (Pastel light)
-    fairy-floss: Fairy Floss (Pastel dark)
     purple-haze: Purple Haze
     meemu-purple: Meemu Purple
     meemu-vaporwave: Meemu Vaporwave
@@ -2242,9 +2241,8 @@ en:
     sediroloc: Sediroloc
     sunset: Sunset
     rosaceae: Rosaceae
-    quartzo: Quartzo
     teal: São Paulo Line 10
-    terminal: Terminal (WIP)
+    terminal: Terminal
     system: Automatic (use system theme)
   time:
     formats:

@@ -225,7 +225,7 @@
   
   // 17/11/2024
   
-  .button, .simple-form .block-button, .simple-form .button, .simple-form button, .simple-form .btn {
+  .button:not(.button--plain), .simple-form .block-button, .simple-form .button, .simple-form button, .simple-form .btn {
     color: #fff;
     background: #00827d;
     border-color: #00827d;

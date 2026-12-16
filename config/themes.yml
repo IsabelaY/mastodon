@@ -5,10 +5,9 @@ sediroloc: styles/sediroloc_new.scss
 mastodon: styles/application.scss
 contrast: styles/contrast.scss
 mastodon-light: styles/mastodon-light.scss
-macaron: styles/macaron.scss
-fairy-floss: styles/fairy-floss.scss
+#macaron: styles/macaron.scss
+#fairy-floss: styles/fairy-floss.scss
 rosaceae: styles/pink.scss
-quartzo: styles/light_pink.scss
 sunset: styles/sunset.scss
 colorwave: styles/colorwave.scss
 teal: styles/teal.scss
