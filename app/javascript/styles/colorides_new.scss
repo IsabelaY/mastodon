@@ -16,7 +16,7 @@
   --turquesa-clara: hsl(171deg 58% 66%);
   --ciano-clara: hsl(185deg 80% 65%);
   --laranja-escura: hsl(30deg, 73%, 44%); // laranja, cor original #67678e;
-  --colorides-base: #5a33b4; // índigo, 45% de luminosidade;
+  --colorides-base: #3a277d;
   --indigo-escura: hsl(258deg, 96%, 26%); // índigo, cor original #3a3a50;
   --azul-escura: hsl(223,75%,20%); 
   --colorides-base-escura: hsl(258deg, 100%, 19%);
@@ -39,32 +39,32 @@
   --roxa-mogai: #bc57b4; //          hsl(305,43%,54%)
 
   // bandeira mogai, luminosidade alta
-  --vermelha-mogai-clara: hsl(358, 90%, 85%);
-  --laranja-aver-mogai-clara: hsl(17, 93%, 85%);
-  --laranja-mogai-clara: hsl(32, 96%, 85%);
-  --laranja-amar-mogai-clara: hsl(46, 99%, 85%);
-  --amarela-mogai-clara: hsl(58,100%,85%);
-  --verde-lim-mogai-clara: hsl(88,83%,85%);
-  --verde-mogai-clara: hsl(128,99%,85%);
-  --turquesa-mogai-clara: hsl(166,63%,95%);
-  --ciano-mogai-clara: hsl(186,86%,85%);
-  --azul-mogai-clara: hsl(223,75%,85%);
-  --indigo-mogai-clara: hsl(254,96%,85%);
-  --roxa-mogai-clara: hsl(305,43%,85%);
+  --vermelha-mogai-clara: hsl(358, 85%, 85%);
+  --laranja-aver-mogai-clara: hsl(17, 88%, 85%);
+  --laranja-mogai-clara: hsl(32, 91%, 85%);
+  --laranja-amar-mogai-clara: hsl(46, 94%, 85%);
+  --amarela-mogai-clara: hsl(58,95%,85%);
+  --verde-lim-mogai-clara: hsl(88,78%,85%);
+  --verde-mogai-clara: hsl(128,94%,85%);
+  --turquesa-mogai-clara: hsl(166,58%,95%);
+  --ciano-mogai-clara: hsl(186,81%,85%);
+  --azul-mogai-clara: hsl(223,70%,85%);
+  --indigo-mogai-clara: hsl(254,91%,85%);
+  --roxa-mogai-clara: hsl(305,38%,85%);
 
   // bandeira mogai, luminosidade baixa
-  --vermelha-mogai-escura: hsl(358, 90%, 30%);
-  --laranja-aver-mogai-escura: hsl(17, 93%, 30%);
-  --laranja-mogai-escura: hsl(32, 96%, 30%);
-  --laranja-amar-mogai-escura: hsl(46, 69%, 30%);
-  --amarela-mogai-escura: hsl(58,70%,25%);
-  --verde-lim-mogai-escura: hsl(88,83%,25%);
-  --verde-mogai-escura: hsl(128,69%,25%); 
-  --turquesa-mogai-escura: hsl(166,63%,25%);
-  --ciano-mogai-escura: hsl(186,70%,30%);
-  --azul-mogai-escura: hsl(223,75%,30%); 
-  --indigo-mogai-escura: hsl(254,96%,30%);
-  --roxa-mogai-escura: hsl(305,43%,30%); 
+  --vermelha-mogai-escura: hsl(358, 85%, 30%);
+  --laranja-aver-mogai-escura: hsl(17, 88%, 30%);
+  --laranja-mogai-escura: hsl(32, 91%, 30%);
+  --laranja-amar-mogai-escura: hsl(46, 64%, 30%);
+  --amarela-mogai-escura: hsl(58,65%,25%);
+  --verde-lim-mogai-escura: hsl(88,78%,25%);
+  --verde-mogai-escura: hsl(128,64%,25%); 
+  --turquesa-mogai-escura: hsl(166,58%,25%);
+  --ciano-mogai-escura: hsl(186,65%,30%);
+  --azul-mogai-escura: hsl(223,70%,30%); 
+  --indigo-mogai-escura: hsl(254,91%,30%);
+  --roxa-mogai-escura: hsl(305,38%,30%); 
 
   // variações vermelhas
   --color-red-50: hsl(358deg, 86%, 97%);
@@ -188,6 +188,9 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
   --color-bg-brand-softest: var(--azul-mogai-escura);
   --color-hometown-main-col: var(--cinza-escura);
   --color-border-primary: var(--turquesa-mogai);
+  --rich-text-decorations-color: var(--turquesa-mogai);
+  --rich-text-text-color: var(--indigo-bem-clara);
+  --rich-text-container-color: var(--cinza-escura);
   .compose-form__submit {
     --color-bg-brand-base: var(--indigo-mogai);
     --color-bg-brand-base-hover: var(--indigo-escura);
@@ -230,7 +233,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     background-color: var(--ciano-mogai-escura);
   }
   .sidebar li a:not(.selected, :hover, :focus) {
-    color: var(--indigo-mogai-clara);
+    color: var(--indigo-bem-clara);
   }
   .batch-table__toolbar {
     background-color: var(--indigo-escura);
@@ -357,7 +360,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     background-color: var(--laranja-aver-mogai-escura);
   }
   ._comp_mini_card__card {
-    background-color: var(--colorides-base);
+    background-color: var(--roxa-mogai-escura);
   }
   ._comp_tab_list__tab {
     color: var(--texto-branco);
@@ -399,7 +402,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     outline-color: var(--color-green-500);
   }
   .compose-form .spoiler-input__input {
-    color: var(--amarela-mogai);
+    color: var(--amarela-mogai-clara);
   }
   .dropdown-button {
     background-color: var(--colorides-base-escura);
@@ -554,6 +557,11 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
   .admin-wrapper .content__heading__tabs a:hover, .admin-wrapper .content__heading__tabs a:focus, .admin-wrapper .content__heading__tabs a:active {
     background-color: var(--ciano-mogai-escura);
   }
+  @media screen and (max-width: 759px) {
+    .columns-area__panels__pane--navigational .columns-area__panels__pane__inner {
+      background-color: var(--cinza-escura);
+    }
+  }
 }
 
 [data-color-scheme='light'] {
@@ -569,6 +577,9 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
   --color-bg-brand-base-hover: var(--color-bg-brand-soft);
   --color-bg-brand-softest: var(--indigo-bem-clara);
   --color-hometown-main-col: var(--texto-branco);
+  --rich-text-decorations-color: var(--roxa-mogai);
+  --rich-text-text-color: var(--roxa-bem-escura);
+  --rich-text-container-color: var(--roxa-bem-clara);
   .compose-form__submit {
     --color-bg-brand-base: var(--indigo-mogai);
     --color-bg-brand-base-hover: var(--indigo-escura);
@@ -840,6 +851,11 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
   }
   .status__content a {
     color: var(--ciano-mogai-escura);
+  }
+  @media screen and (max-width: 759px) {
+    .columns-area__panels__pane--navigational .columns-area__panels__pane__inner {
+      background-color: var(--cinza-branca);
+    }
   }
 }
 

@@ -9,3 +9,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+._comp_badge__badge {
+  margin-right: 5px;
+}
+
+.status__content__text pre, .edit-indicator__content pre, .reply-indicator__content pre {
+  font-family: monospace;
+}

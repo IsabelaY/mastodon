@@ -1,48 +1,42 @@
-/*
-
-//mudança das variáveis originais (2022 por Aster, colocar antes de importar aplicação)
-$classic-base-color: #111;
-$classic-primary-color: #777;
-$classic-secondary-color: #ddd;
-$classic-highlight-color: #f09;
-
-$ui-base-color: $classic-base-color;
-$ui-base-lighter-color: #333;
-$ui-primary-color: $classic-primary-color;
-$ui-secondary-color: $classic-secondary-color;
-$ui-highlight-color: $classic-highlight-color;
-
-$blurple-600: #b06; // Iris substitute
-$blurple-500: #f09; // Brand purple substitute
-$blurple-400: #777; // Medium slate blue substitute
-$blurple-300: #ddd; // Faded Blue substitute
-$grey-600: #333;
-$grey-100: #ddd;
-
-@use 'mastodon/variables' with (
-    $classic-base-color: $classic-base-color,
-    $classic-primary-color: $classic-primary-color,
-    $classic-secondary-color: $classic-secondary-color,
-    $classic-highlight-color: $classic-highlight-color,
-
-    $ui-base-color: $ui-base-color,
-    $ui-base-lighter-color: $ui-base-lighter-color,
-    $ui-primary-color: $ui-primary-color,
-    $ui-secondary-color: $ui-secondary-color,
-    $ui-highlight-color: $ui-highlight-color,
-    $blurple-600: $blurple-600,
-    $blurple-500: $blurple-500,
-    $blurple-400: $blurple-400,
-    $blurple-300: $blurple-300,
-    $grey-600: $grey-600,
-    $grey-100: $grey-100,
-);
-
-*/
-
-//fim das mudanças
-
 @use 'application';
+
+/*  Aster aqui, escrevendo no dia 15 de dezembro de 2026.
+
+    Este tema está sendo modificado para comportar uma versão clara 
+    e uma versão escura do tema Flamingo.
+
+    Algumas variáveis foram adicionadas e alguns tons de cinza foram 
+    simplificados para variáveis parecidas.
+
+    Os tons padrão do Mastodon também são necessários para facilitar
+    fallbacks.  */
+
+:root {
+    --color-grey-50: #eee;
+    --color-grey-100: #ddd;
+    --color-grey-200: #ccc;
+    --color-grey-300: #bbb;
+    --color-grey-400: #aaa;
+    --color-grey-500: #666;
+    --color-grey-600: #555;
+    --color-grey-700: #444;
+    --color-grey-800: #333;
+    --color-grey-900: #222;
+    --color-grey-950: #111;
+    
+    // Main colors
+    --color-indigo-50: hsl(324, 100%, 98%);
+    --color-indigo-100: hsl(324,100%,94%);
+    --color-indigo-200: hsl(324,96%,89%);
+    --color-indigo-300: hsl(324,96%,82%);
+    --color-indigo-400: hsl(324,91%,74%);
+    --color-indigo-500: hsl(324,100%,67%);
+    --color-indigo-600: hsl(324,100%,50%);
+    --color-indigo-700: #c06;
+    --color-indigo-800: hsl(324,49%,40%);
+    --color-indigo-900: hsl(324,43%,34%);
+    --color-indigo-950: hsl(324,41%,20%);
+    }
 
 /*------------------------------------------------------------------------------
 * MISC TWEAKS
@@ -146,30 +140,84 @@ html {scrollbar-color: var(--bg) var(--bgPage);}
 /* Droid/Flamingo:
 * dark neutral-grey page, with either Android Green or Flamingo accent.
 */
-:root {
---bg: #222;
---text: #ddd;
---textBold: #fff;
---textMuted: #777;
 
---bgPage: #111;
---textPage: var(--text);
---textPageBold: var(--textBold);
---textPageMuted: var(--textMuted);
+[data-color-scheme='light'] {
+    --bg: #ddd;
+    --text: #222;
+    --textBold: #000;
+    --textMuted: #555;
+    --textSecondary: #333;
+    
+    --bgHover: #bbb;
+    
+    --bgPage: #eee;
+    --textPage: var(--text);
+    --textPageBold: var(--textBold);
+    --textPageMuted: var(--textMuted);
+    
+    --bgHead: #ccc;
+    --textHead: var(--textBold);
+    --accentText: #fff;
+    --accent: #c06;
+    --mutedAccent: #f09;
+    --extraMutedAccent: #f59;
+    
+    --review: #840;
+    --green: #074;
+    --purple: #408;
+    --blue: #068;
 
---bgHead: #333;
---textHead: var(--textBold);
---accent: #f09;
---accentText: #000;
+
+  .colorides_logo {
+    filter: none;
+  }
 }
 
-/*------------------------------------------------------------------------------
-* FOREGROUND COLOR PALETTE =====================================================
-*------------------------------------------------------------------------------/
+[data-color-scheme='dark'] {
+    --bg: #222;
+    --text: #ddd;
+    --textBold: #fff;
+    --textMuted: #777;
+    --textSecondary: #ccc;
+    
+    --bgHover: #444;
+    
+    --bgPage: #111;
+    --textPage: var(--text);
+    --textPageBold: var(--textBold);
+    --textPageMuted: var(--textMuted);
+    
+    --bgHead: #333;
+    --textHead: var(--textBold);
+    --accentText: #000;
+    --accent: #f09;
+    --mutedAccent: #d07;
+    --extraMutedAccent: #b06;
+    
+    --review: #f90;
+    --green: #0d9;
+    --purple: #90f;
+    --blue: #0bf;
 
-/*----------------------
-base background and text
-----------------------*/
+
+  .colorides_logo {
+    filter: invert(1);
+  }
+}
+:root {
+ --color-bg-brand-base: var(--accent);
+ --color-bg-secondary: var(--bgHead);
+ --color-text-brand: var(--accent);
+ --color-text-on-brand-base: var(--accentText);
+}
+
+.compose-form__highlightable {
+    background-color: var(--bgPage);
+}
+
+.language-dropdown__dropdown__results__item:focus, .language-dropdown__dropdown__results__item.active {
+    color: var(--textBold);
+}
 
 /* status columns */
     .column>.scrollable,
@@ -734,7 +782,7 @@ accented links
 .admin-wrapper .content h4 {padding: 8px; font-weight: 700; font-size: 16px}
 .table thead th, .table thead td {font-family: "Arial Black"}
 .table td:first-child, .table>tbody>tr:nth-child(odd)>td:first-child
-{background: rgba(0,0,0,0.5); color: #ddd}
+{background: rgba(0,0,0,0.5); color: var(--text)}
 .column-inline-form label input {padding: 6px}
 
 /*---------------
@@ -793,6 +841,7 @@ deal with borders
 
 /* remove most borders */
 .status-card,
+.drawer__pager,
 .setting-text,
 .flash-message.notice,
 .account__moved-note,
@@ -1006,8 +1055,8 @@ various tweaks related to making account view look a bit better
 /* view profile - shadow overlay style */
 .account__header {background: var(--bgHead)}
 .account__header>div {background: rgba(0,0,0,0.5)}
-.account__header .account__header__display-name {color: #fff}
-.account__header .account__header__content {color: #eee}
+.account__header .account__header__display-name {color: var(--textBold)}
+.account__header .account__header__content {color: var(--textMuted)}
 .account__header .account__header__content a,
 .account__header__fields a
 {color: var(--accent)}
@@ -1019,7 +1068,7 @@ various tweaks related to making account view look a bit better
     border-radius: 8px;
     margin-bottom: 0px;
     background: rgba(0,0,0,0.6);
-    color: #ccc;
+    color: var(--textSecondary);
 }
 
 /* adjust margins to account for padding */
@@ -1027,7 +1076,7 @@ various tweaks related to making account view look a bit better
 
 /* floating follow/edit profile button */
 .account--action-button {background: rgba(255,255,255,0.5); padding: 0.5em; border-radius: 50%;}
-.account--action-button .icon-button, .account--action-button .icon-button.active {color: #fff}
+.account--action-button .icon-button, .account--action-button .icon-button.active {color: var(--textBold)}
 .account--action-button:hover {background: var(--accent)}
 .account--action-button:hover .icon-button {color: var(--accentText)}
 
@@ -1162,7 +1211,7 @@ material design overrides
 .account .icon-button.active,
 .account .icon-button:focus,
 .account .icon-button:hover
-{color: #0bf;}
+{color: var(--blue);}
 
 /* favourites */
 .status__action-bar-button.icon-button:nth-child(3):hover,
@@ -1174,7 +1223,7 @@ material design overrides
 .detailed-status__action-bar .detailed-status__button:nth-child(3) .icon-button.active,
 .detailed-status__action-bar .detailed-status__button:nth-child(3) .icon-button:focus,
 .notification__favourite-icon-wrapper .star-icon
-{color: #f90;}
+{color: var(--review);}
 
 /* menu */
 .status__action-bar-dropdown .icon-button:hover,
@@ -1185,16 +1234,16 @@ material design overrides
 .detailed-status__action-bar-dropdown .icon-button:active,
 .detailed-status__action-bar-dropdown .icon-button.active,
 .detailed-status__action-bar-dropdown .icon-button:focus
-{color: #90f;}
+{color: var(--purple);}
 
 /* share */
 .icon-button:hover .fa-share-alt
-{color: #f09;}
+{color: var(--accent);}
 
 /* boosts */
 .notification__message .fa.fa-retweet,
 .icon-button:hover .fa-retweet
-{color: #0d9;}
+{color: var(--green);}
 
 /* recolor boosts (preserve animation, unthemeable default state */
 /*
@@ -1225,31 +1274,31 @@ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/200
 }    */
 
 .public-layout .header .nav-link {
-color: #ff0099;
+color: var(--accent);
 }
 
 .button.logo-button:active, .button.logo-button:focus, .button.logo-button:hover {
-    background: #f09;
+    background: var(--accent);
 }
 
 .button.logo-button {
-    background: #f09;
+    background: var(--accent);
 }
 
 .button.logo-button:active svg path:last-child, .button.logo-button:focus svg path:last-child, .button.logo-button:hover svg path:last-child {
-    fill: #f09;
+    fill: var(--accent);
 }
 
 .button.logo-button svg path:last-child {
-    fill: #f09;
+    fill: var(--accent);
 }
 
 .account__header .account__header__content a:hover {
-color:#fff;
+color:var(--textBold);
 }
 
 .simple_form select {
-background: #222 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14.933 18.467' height='19.698' width='15.929'><path d='M3.467 14.967l-3.393-3.5H14.86l-3.392 3.5c-1.866 1.925-3.666 3.5-4 3.5-.335 0-2.135-1.575-4-3.5zm.266-11.234L7.467 0 11.2 3.733l3.733 3.734H0l3.733-3.734z' fill='%23ff0099'/></svg>") no-repeat right 8px center/auto 16px;
+background: var(--bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14.933 18.467' height='19.698' width='15.929'><path d='M3.467 14.967l-3.393-3.5H14.86l-3.392 3.5c-1.866 1.925-3.666 3.5-4 3.5-.335 0-2.135-1.575-4-3.5zm.266-11.234L7.467 0 11.2 3.733l3.733 3.734H0l3.733-3.734z' fill='%23ff0099'/></svg>") no-repeat right 8px center/auto 16px;
 border: 0px;
 border-radius: 0px;
 }
@@ -1263,15 +1312,15 @@ border-radius: 0px;
 }
   
 .quick-nav a:active, .quick-nav a:focus, .quick-nav a:hover {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .quick-nav a {
-    color: #f09;
+    color: var(--accent);
 }
 
 .simple_form input[type="email"]:active, .simple_form input[type="email"]:focus, .simple_form input[type="number"]:active, .simple_form input[type="number"]:focus, .simple_form input[type="password"]:active, .simple_form input[type="password"]:focus, .simple_form input[type="text"]:active, .simple_form input[type="text"]:focus, .simple_form textarea:active, .simple_form textarea:focus {
-    border-color: #f09;
+    border-color: var(--accent);
 }
 
 .simple_form input[type="email"], .simple_form input[type="number"], .simple_form input[type="password"], .simple_form input[type="text"], .simple_form textarea {
@@ -1283,46 +1332,46 @@ border-bottom: 0px;
 }
 
 .dashboard__counters > div > a, .dashboard__counters > div > div {
-    background: #222;
+    background: var(--bg);
     border-radius: 0px;
 }
 
 .dashboard__counters > div > a:active, .dashboard__counters > div > a:focus, .dashboard__counters > div > a:hover {
-    background: #f09;
+    background: var(--accent);
 }
 
 .dashboard__counters__label {
-    color: white;
+    color: var(--textBold);
 }
 
 .dashboard__widgets a:not(.name-tag) {
-    color: #fff;
+    color: var(--textBold);
 }
   
 .dashboard__widgets a:not(.name-tag):hover {
-    color: #fff;
+    color: var(--textBold);
   text-decoration: underline;
 }
 
 .inline-name-tag, .name-tag, a.inline-name-tag, a.name-tag {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .inline-name-tag:hover, .name-tag:hover, a.inline-name-tag:hover, a.name-tag:hover {
-    color: #fff;
+    color: var(--textBold);
   text-decoration: underline;
 }
 
 .emoji-mart-anchors svg {
-    fill: #f09;
+    fill: var(--accent);
 }
 
 .emoji-mart-anchor-bar {
-    background-color: #f09;
+    background-color: var(--accent);
 }
 
 .emoji-mart-bar:first-child {
-    background: #fff;
+    background: var(--textBold);
 }
 
 .emoji-mart-bar {
@@ -1331,30 +1380,30 @@ border-bottom: 0px;
 }
 
 .emoji-mart-no-results {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .emoji-mart-search input {
-    background: #111;
-    color: #fff;
-    border: 1px solid #f09;
+    background: var(--bgPage);
+    color: var(--textBold);
+    border: 1px solid var(--accent);
     border-radius: 0px;
 }
 
 .filters .filter-subset a.selected {
-    color: #fff;
-    border-bottom: 2px solid #fff;
+    color: var(--textBold);
+    border-bottom: 2px solid var(--textBold);
 }
 
 .filters .filter-subset a {
-    color: #f09;
+    color: var(--accent);
     border-bottom: 0px;
 }
 
 .filters .filter-subset a:hover {
 
-    color: #fff;
-    border-bottom: 2px solid #fff;
+    color: var(--textBold);
+    border-bottom: 2px solid var(--textBold);
 
 }
 
@@ -1363,86 +1412,86 @@ border-bottom: 0px;
 }
 
 .table > tbody > tr:nth-child(2n+1) > td:first-child, .table td:first-child {
-    background: #222;
+    background: var(--bg);
 }
 
 .table td, .table th {
-    border-top: 1px solid #777;
+    border-top: 1px solid var(--textMuted);
 }
 
 .simple_form .hint a {
-    color: #f09;
+    color: var(--accent);
 }
 
 .landing-page__call-to-action {
-    background: #222;
+    background: var(--bg);
     color: var(--textPage);
     border-radius: 0px;
     box-shadow: 0 0 15px rgba(0,0,0,.2);
 }
 
 .rich-formatting li a, .rich-formatting p a {
-    color: #f09;
+    color: var(--accent);
     text-decoration: underline;
 }
 
 .rich-formatting li a:hover, .rich-formatting p a:hover {
-    color: #f09;
+    color: var(--accent);
     text-decoration: none;
 }
 
 .rich-formatting em, .rich-formatting strong {
     font-weight: 700;
-    color: #fff;
+    color: var(--textBold);
 }
 
 .rich-formatting a {
-    color: #f09;
+    color: var(--accent);
 }
 
 a#tralala {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .account-gallery__item a {
- color: #fff;
+ color: var(--textBold);
  }
  
  
  .account-gallery__item a:hover {
- color: #f09;
+ color: var(--accent);
 }
  
 .search-popout {
-color:#777;
+color:var(--textMuted);
 }
 
 .page-header {
-    background: #222;
+    background: var(--bg);
 }
   
 .reply-indicator__content a .fa, .status__content a .fa {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .reply-indicator__content a:hover .fa, .status__content a:hover .fa {
-    color: #f09;
+    color: var(--accent);
 }
 
 .page-header p {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .accounts-table__count small {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .accounts-table tbody td {
-border-bottom: 10px solid #111;
+border-bottom: 10px solid var(--bgPage);
 }
 
 .directory {
-    background: #222;
+    background: var(--bg);
     border-radius: 0px;
 }
 
@@ -1463,71 +1512,71 @@ border-bottom: 10px solid #111;
 }
 
 .directory__tag h4 .fa {
-    color: #f09;
+    color: var(--accent);
 }
 
 .directory__tag h4 small {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .directory__tag a:active, .directory__tag a:focus, .directory__tag a:hover {
-    background: #111;
+    background: var(--bgPage);
 }
 
 //28/02/2019
 
 .trends__header {
 
-    color: #777;
-    background: #222;
-    border-bottom: 1px solid #777;
+    color: var(--textMuted);
+    background: var(--bg);
+    border-bottom: 1px solid var(--textMuted);
   }
   
 .drawer__inner.darker {
 
-    background: #222;
+    background: var(--bg);
 
 }
 
 .dropdown-menu {
-    background: #222;
+    background: var(--bg);
   border-radius: 0px;
   box-shadow: 2px 4px 15px #ff009980;
 }
 
 .dropdown-menu__item a:active, .dropdown-menu__item a:focus, .dropdown-menu__item a:hover {
-    background: #f09;
-    color: #fff;
+    background: var(--accent);
+    color: var(--textBold);
 }
 
 .dropdown-menu__item a {
-    background: #222;
-    color: #fff;
+    background: var(--bg);
+    color: var(--textBold);
 }
 
 .dropdown-menu__separator {
-    border-bottom: 1px solid #fff;
+    border-bottom: 1px solid var(--textBold);
 }
 
 .report-modal__statuses .status__content a {
 
-    color: #f09;
+    color: var(--accent);
 
 }
 
 .react-toggle--checked .react-toggle-thumb {
-    border-color: #f09;
+    border-color: var(--accent);
 }
 
 .compose-form .autosuggest-textarea__suggestions {
 box-shadow: 4px 4px 6px #ff00994d;
-background: #222;
+background: var(--bg);
 border-radius: 0px;
-color: #fff;
+color: var(--textBold);
 }
 
 .compose-form .autosuggest-textarea__suggestions__item.selected, .compose-form .autosuggest-textarea__suggestions__item:active, .compose-form .autosuggest-textarea__suggestions__item:focus, .compose-form .autosuggest-textarea__suggestions__item:hover {
-    background: #111;
+    background: var(--bgPage);
 }
 
 .compose-form .autosuggest-textarea__suggestions__item {
@@ -1535,7 +1584,7 @@ color: #fff;
 }
 
 .compose-form .autosuggest-account .display-name__account {
-    color: #777;
+    color: var(--textMuted);
 }
 
 //11/04/2019
@@ -1578,7 +1627,6 @@ ol, ul {
 .compose-form .compose-form__modifiers {
 
     font-family: inherit;
-    font-size: 14px;
 
 }
 
@@ -1592,7 +1640,7 @@ ol, ul {
 
     display: inline-block;
     position: relative;
-    border: 1px solid #f09;
+    border: 1px solid var(--accent);
     box-sizing: border-box;
     width: 18px;
     height: 18px;
@@ -1616,8 +1664,8 @@ ol, ul {
     padding: 6px 10px 6.5px 10px;
     height: auto;
     line-height: inherit;
-    color: #fff;
-    border-color: #fff;
+    color: var(--textBold);
+    border-color: var(--textBold);
     margin-right: 5px;
     border-radius: 0px;
 }
@@ -1642,23 +1690,23 @@ ol, ul {
     flex: 1 1 auto;
     width: 20px;
     font-size: 14px;
-    color: #fff;
+    color: var(--textBold);
     display: block;
     outline: 0;
     font-family: inherit;
-    background: #111111;
-    border: 1px solid #111;
+    background: var(--bgPage);
+    border: 1px solid var(--bgPage);
     border-radius: 0px;
     padding: 6px 10px;
 
 }
 
 .poll__text input[type="text"]:active, .poll__text input[type="text"]:focus {
-  border-color: #f09;
+  border-color: var(--accent);
 }
 
 .compose-form__poll-wrapper .button.button-secondary:hover, .compose-form__poll-wrapper .button.button-secondary:active, .compose-form__poll-wrapper .button.button-secondary:focus  {
-    border: 1px solid #ff0099 !important;
+    border: 1px solid var(--accent) !important;
 }
 
 .compose-form__poll-wrapper select {
@@ -1668,36 +1716,36 @@ ol, ul {
     appearance: none;
     box-sizing: border-box;
     font-size: 14px;
-    color: #f8f8f8;
+    color: var(--textBold);
     display: inline-block;
     width: auto;
     outline: 0;
     font-family: inherit;
-    background: #222 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14.933 18.467' height='19.698' width='15.929'><path d='M3.467 14.967l-3.393-3.5H14.86l-3.392 3.5c-1.866 1.925-3.666 3.5-4 3.5-.335 0-2.135-1.575-4-3.5zm.266-11.234L7.467 0 11.2 3.733l3.733 3.734H0l3.733-3.734z' fill='%23ff0099'/></svg>") no-repeat right 8px center/auto 16px;
-    border: 1px solid #777777;
+    background: var(--bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14.933 18.467' height='19.698' width='15.929'><path d='M3.467 14.967l-3.393-3.5H14.86l-3.392 3.5c-1.866 1.925-3.666 3.5-4 3.5-.335 0-2.135-1.575-4-3.5zm.266-11.234L7.467 0 11.2 3.733l3.733 3.734H0l3.733-3.734z' fill='%23ff0099'/></svg>") no-repeat right 8px center/auto 16px;
+    border: 1px solid var(--textMuted)777;
     border-radius: 0px;
     padding: 6px 10px;
 
 }
 
 .status.light .status__content {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .status.light .status__content a {
-    color: #f09;
+    color: var(--accent);
 }
 
 .status.light .display-name span {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .status.light .display-name strong, .status.light .status__display-name {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .status.light .status__relative-time {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .status {
@@ -1706,7 +1754,7 @@ ol, ul {
 
 .boost-modal__action-bar > div, .confirmation-modal__action-bar > div, .mute-modal__action-bar > div {
     text-align: right;
-    color: #777;
+    color: var(--textMuted);
 }
 
 
@@ -1727,7 +1775,7 @@ ol, ul {
 
 .poll__chart.leading {
 
-    background: #AD0068;
+    background: var(--extraMutedAccent);
 
 }
 .poll__chart {
@@ -1738,7 +1786,7 @@ ol, ul {
     height: 100%;
     display: inline-block;
     border-radius: 0px;
-    background: #555;
+    background: var(--textMuted);
 
 }
 
@@ -1752,7 +1800,7 @@ ol, ul {
 
     padding-top: 6px;
     padding-bottom: 5px;
-    color: #ddd;
+    color: var(--text);
 
 }
 
@@ -1767,12 +1815,12 @@ ol, ul {
 }
 
 .poll__input.active {
-    background: #f09;
+    background: var(--accent);
 }
 
 .button.button-secondary:active, .button.button-secondary:focus, .button.button-secondary:hover {
-    color: #fff;
-    border-color: #f09 !important;
+    color: var(--textBold);
+    border-color: var(--accent) !important;
 }
 
 .poll__link {
@@ -1782,7 +1830,7 @@ ol, ul {
     padding: 0;
     margin: 0;
     border: 0;
-    color: #f09;
+    color: var(--accent);
     text-decoration: underline;
     font-size: inherit;
 
@@ -1799,11 +1847,11 @@ ol, ul {
 }
 
 .account__header__tabs__name h1 small {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .account__header__extra__links a {
-    color: #ddd;
+    color: var(--text);
 }
 
 .account__header__bar {
@@ -1812,38 +1860,38 @@ ol, ul {
 }
 
 .account__header__tabs__buttons .icon-button {
-    border: 1px solid #777;
+    border: 1px solid var(--textMuted);
 }
 
 .account__header__tabs__buttons .icon-button:hover {
-    border: 1px solid #777;
-    color: #90f;
+    border: 1px solid var(--textMuted);
+    color: var(--purple);
 }
 
 .account__header__bar .avatar .account__avatar {
-    background: #191919;
-    border: 2px solid #191919;
+    background: var(--bg);
+    border: 2px solid var(--bg);
 }
 
 .account__header__content {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .rich-formatting {
-    color: #ddd;
+    color: var(--text);
 }
 
 .landing-page__information strong {
     font-weight: 700;
-    color: #ddd;
+    color: var(--text);
 }
 
 .landing .simple_form .user_agreement .label_input > label, .landing .simple_form p.lead {
-    color: #ddd;
+    color: var(--text);
 }
 
 .simple_form input[type="email"], .simple_form input[type="number"], .simple_form input[type="password"], .simple_form input[type="text"], .simple_form textarea {
-    border: 1px solid #777;
+    border: 1px solid var(--textMuted);
 }
 
 .simple_form .label_input__append::after {
@@ -1851,11 +1899,11 @@ ol, ul {
 }
 
 .simple_form .label_input__append {
-    color: #f09;
+    color: var(--accent);
 }
 
 .landing .hero-widget__footer {
-    background: #222;
+    background: var(--bg);
     border-radius: 0px;
 }
 
@@ -1868,27 +1916,27 @@ ol, ul {
 }
 
 .landing .hero-widget h4 {
-    color: #ddd;
+    color: var(--text);
 }
 
 .landing .hero-widget__counter span {
-    color: #ddd;
+    color: var(--text);
 }
 
 .simple_form .input.with_label.boolean .label_input > label, .simple_form .input.with_label .label_input > label {
-  background: #222;
+  background: var(--bg);
 }
 
 .simple_form .input.boolean .label_input {
-  background: #222;
+  background: var(--bg);
 }
 
 .simple_form .input.boolean label a {
-    color: #f09;
+    color: var(--accent);
 }
 
 .hero-widget__text a {
-    color: #f09;
+    color: var(--accent);
     text-decoration: underline;
 }
 
@@ -1899,36 +1947,36 @@ ol, ul {
 //16/04/2019
 
 .simple_form .input.boolean .label_input, .simple_form .input.with_label.boolean .label_input > label, .simple_form .input.with_label .label_input > label {
-    background: #111;
+    background: var(--bgPage);
 }
 
 .simple_form input[type="email"]:hover, .simple_form input[type="number"]:hover, .simple_form input[type="password"]:hover, .simple_form input[type="text"]:hover, .simple_form textarea:hover {
-    border-color: #777;
+    border-color: var(--textMuted);
 }
 .simple_form input[type="email"], .simple_form input[type="number"], .simple_form input[type="password"], .simple_form input[type="text"], .simple_form textarea {
-    border: 1px solid #111;
+    border: 1px solid var(--bgPage);
 }
 
 .poll__input.active {
-    border-color: #f09;
+    border-color: var(--accent);
 }
 
 .account__header__bio .account__header__fields a {
-    color: #f09;
+    color: var(--accent);
 }
 
 a:hover {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .account__header__bio .account__header__fields a:hover {
-    color: #fff;
+    color: var(--textBold);
 }
 
 //07/05/2019
 
 .admin-wrapper .sidebar ul .simple-navigation-active-leaf a:hover {
-    background-color: #f09;
+    background-color: var(--accent);
 }
 
 .muted .poll__chart {
@@ -1940,7 +1988,7 @@ a:hover {
 }
 
 .muted .poll {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .account-gallery__item {
@@ -1956,7 +2004,7 @@ a:hover {
 }
 
 .media-gallery__preview {
-    background: #333;
+    background: var(--bgHead);
 }
 
 .spoiler-button__overlay__label {
@@ -1965,31 +2013,31 @@ border-radius: 2px;
 }
 
 .media-gallery__preview {
-    background: #777;
+    background: var(--textMuted);
 }
 
 //20/05/2019
 
 .compose-form__sensitive-button .icon-button:hover, .compose-form__sensitive-button .icon-button:focus, .compose-form__sensitive-button .icon-button:hover {
     text-decoration: underline;
-    color: #fff;
+    color: var(--textBold);
 }
 
 .compose-form__sensitive-button .checkbox {
-    border: 1px solid #f09;
+    border: 1px solid var(--accent);
   }
   
 .compose-form__sensitive-button .checkbox.active {
-    border-color: #f09;
-    background: #f09;
+    border-color: var(--accent);
+    background: var(--accent);
 }
 
 //19/06/2019
 
 .account-role, .simple_form .recommended {
     border-radius: 0px;
-    color: #fff;
-    background-color: #333;
+    color: var(--textBold);
+    background-color: var(--bgHead);
     border: 0px;
 }
 
@@ -2000,7 +2048,7 @@ border-radius: 2px;
 }
 
 .column-link--transparent.active {
-    color: #f09;
+    color: var(--accent);
 }
 
 .compose-form .autosuggest-textarea__textarea {
@@ -2017,15 +2065,15 @@ border-radius: 2px;
 }
 
 .getting-started__footer p {
-    color: #ccc;
+    color: var(--textSecondary);
 }
 
 .getting-started__footer p a {
-    color: #f09;
+    color: var(--accent);
 }
 
 .getting-started__footer a {
-    color: #f09;
+    color: var(--accent);
 }
 
 .navigation-panel hr {
@@ -2035,36 +2083,36 @@ border-radius: 2px;
 
 pre {
     border: 0px;
-    background: #333;
+    background: var(--bgHead);
     padding: 5px;
     font-family: consolas,monospace,courier;
 }
 
 div.quote, .reply-indicator__content .status__content__text blockquote, .status__content .status__content__text blockquote {
     border: 0px;
-//    border-left: 4px solid #f09;
+//    border-left: 4px solid var(--accent);
 //    padding: 5px 0px 5px 10px;
 }
 
 //13/08/2019
 
 .spoiler-button__overlay__bluhash-disabled {
-    background: #333;
+    background: var(--bgHead);
 }
 
 //24/10/2019
 
 .admin-wrapper .sidebar-wrapper__inner {
-    background: #222;
+    background: var(--bg);
 }
 
 .getting-started__trends h4 {
-    color: #777;
+    color: var(--textMuted);
   border-bottom: 0px;
 }
 
 .getting-started__trends .trends__item__current {
-    color: #ddd;
+    color: var(--text);
 }
 
 .trends__item__sparkline path:first-child {
@@ -2072,15 +2120,15 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .trends__item__sparkline path:last-child {
-    stroke: #f09 !important;
+    stroke: var(--accent) !important;
 }
 
 .compose-form .autosuggest-textarea__textarea::placeholder, .compose-form .spoiler-input__input::placeholder {
-    color: #999;
+    color: var(--textSecondary);
 }
 
 .search__input::placeholder {
-    color: #999;
+    color: var(--textSecondary);
 }
 
 .load-gap {
@@ -2088,17 +2136,17 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .actions-modal, .block-modal, .boost-modal, .confirmation-modal, .mute-modal, .report-modal {
-    background: #111;
-    color: #fff;
+    background: var(--bgPage);
+    color: var(--textBold);
     border-radius: 8px;
 }
 
 .block-modal__action-bar, .boost-modal__action-bar, .confirmation-modal__action-bar, .mute-modal__action-bar {
-    background: #333;
+    background: var(--bgHead);
 }
 
 .compose-form .compose-form__modifiers .compose-form__upload__actions .icon-button {
-    color: #ddd;
+    color: var(--text);
 }
 
 .domain, .report-modal__comment, .report-modal__comment .setting-text, .report-modal__comment:active, .report-modal__comment:focus, .report-modal__container, .status-check-box {
@@ -2106,77 +2154,77 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .report-modal__comment .setting-text-label {
-    color: #ddd;
+    color: var(--text);
 }
 
 .character-counter {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .link-button {
-    color: #f09;
+    color: var(--accent);
 }
 
 .upload-progress {
-    background: #111;
-    color: #ddd;
+    background: var(--bgPage);
+    color: var(--text);
 }
 
 .upload-progress__backdrop {
-    background: #777;
+    background: var(--textMuted);
 }
 
 .batch-table__toolbar {
     border: 0px;
-    background: #111;
+    background: var(--bgPage);
     border-radius: 0;
 }
 
 .batch-table__row {
     border: 0px;
-    background: #222;
+    background: var(--bg);
 }
 
 .simple_form input[type="email"]::placeholder, .simple_form input[type="number"]::placeholder, .simple_form input[type="password"]::placeholder, .simple_form input[type="text"]::placeholder, .simple_form textarea::placeholder {
-    color: #ddd;
+    color: var(--text);
 }
 
 .batch-table__row__content__extra {
-    color: #ddd;
+    color: var(--text);
 }
 
 .batch-table__row:nth-child(2n) {
-    background: #333;
+    background: var(--bgHead);
 }
 
 .batch-table__row:nth-child(2n):hover {
-    background: #111;
+    background: var(--bgPage);
 }
 
 .batch-table__row:hover {
-    background: #111;
+    background: var(--bgPage);
 }
 
 .batch-table__form {
     border: 0px;
-    background: #111;
+    background: var(--bgPage);
 }
 
 .audio-player__waveform::before {
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--bgHead);
 }
 
 .audio-player .video-player__controls {
-    background: #111;
-    border-top: 1px solid #333;
+    background: var(--bgPage);
+    border-top: 1px solid var(--bgHead);
 }
 
 .audio-player__wave-placeholder {
-    background-color: #555;
+    background-color: var(--bgHover);
 }
 
 .audio-player {
-    background: #111;
+    background: var(--bgPage);
 }
 
 .audio-player__progress-placeholder {
@@ -2184,17 +2232,17 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .text-icon-button:active, .text-icon-button:focus, .text-icon-button:hover {
-    background-color: #7773;
+    background-color: var(--textMuted)3;
 }
 
 //15/11/2019
 
 .search-results__info {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .trends__item {
-    border-bottom-color: #777;
+    border-bottom-color: var(--textMuted);
 }
 
 .layout-multiple-columns .app-holder, .layout-multiple-columns .app-holder > div {
@@ -2204,36 +2252,36 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 //22/05/2020
 
 .announcements {
-    background: #222;
+    background: var(--bg);
 }
 
 .reactions-bar .emoji-button {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .reactions-bar .emoji-button:active, .reactions-bar .emoji-button:hover {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .reactions-bar .emoji-button:focus {
-    color: #f09;
+    color: var(--accent);
 }
 
 .reactions-bar__item {
   border-radius: 2px;
-  background-color: #111;
+  background-color: var(--bgPage);
 }
 
 .reactions-bar__item:hover {
-  background-color: #444;
+  background-color: var(--bgHover);
 }
 
 .reactions-bar__item:focus {
-  background-color: #f09;
+  background-color: var(--accent);
 }
 
 .reactions-bar__item__count {
-    color: #ddd;
+    color: var(--text);
 }
 
 .column-header__wrapper.active {
@@ -2241,110 +2289,110 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .filter-form {
-    background: #222;
+    background: var(--bg);
 }
 
 .radio-button__input.checked {
-    border-color: #f09;
-    background: #f09;
+    border-color: var(--accent);
+    background: var(--accent);
 }
 
 .radio-button__input {
-    border: 1px solid #fff;
+    border: 1px solid var(--textBold);
 }
 
 .directory__card__bar {
-    background: #222;
+    background: var(--bg);
 }
 
 .directory__card__bar .display-name span {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .directory__card__extra .account__header__content {
-    border-bottom: 1px solid #777;
+    border-bottom: 1px solid var(--textMuted);
 }
 
 .directory__card__extra {
-    background: #222;
+    background: var(--bg);
 }
 
 .floating-action-button:active, .floating-action-button:focus, .floating-action-button:hover {
-    background: #f09;
+    background: var(--accent);
 }
 
 .conversation--unread {
-    background: #222;
+    background: var(--bg);
 }
 
 .conversation {
-    border-bottom: 1px solid #777;
+    border-bottom: 1px solid var(--textMuted);
 }
 
 .conversation__unread {
-    background: #f09;
+    background: var(--accent);
 }
 
 .conversation__content__names {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .muted .status__content, .muted .status__content a, .muted .status__content p, .muted .status__display-name strong {
-    color: #ddd;
+    color: var(--text);
 }
 
 .conversation__content__relative-time {
-    color: #777;
+    color: var(--textMuted);
 }
 .flash-message a {
-    color: #f09;
+    color: var(--accent);
 }
 
 .admin-wrapper .sidebar__toggle {
-    background: #333;
+    background: var(--bgHead);
 }
 
 .admin-wrapper .sidebar__toggle__icon {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .admin-wrapper .sidebar__toggle a:active, .admin-wrapper .sidebar__toggle a:focus, .admin-wrapper .sidebar__toggle a:hover {
-    background: #f09;
+    background: var(--accent);
 }
 
 //07/08/2020
 
 .notification__relative_time, .status__relative-time, .status__visibility-icon {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .announcements__item__content a.unhandled-link {
-    color: #f09;
+    color: var(--accent);
 }
 
 .account__header__account-note label {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .account__header__account-note textarea {
-    color: #eee;
+    color: var(--textMuted);
 }
 
 .account__header__account-note textarea::placeholder {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .account__header__account-note textarea:focus {
-    background: #333;
+    background: var(--bgHead);
     border-radius: 0;
 }
 
 .account__header__account-note {
-    border-bottom: 1px solid #777;
+    border-bottom: 1px solid var(--textMuted);
 }
 
 .announcements__item__content a {
-    color: #f09;
+    color: var(--accent);
 }
 
 .account {
@@ -2360,7 +2408,7 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .admin-wrapper .content h3 {
-    color: #fff;
+    color: var(--textBold);
 }
 
 .admin-wrapper .content-heading {
@@ -2374,9 +2422,9 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .account--panel {
-    background: #111;
+    background: var(--bgPage);
     border-top: 0px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--bgHead);
 }
 
 .report-modal__statuses, .report-modal__comment {
@@ -2386,52 +2434,52 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 //28/12/2020
 
 .status.light .status__relative-time, .status.light .status__visibility-icon {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .batch-table .nothing-here {
     border: 0;
-    background: #222;
+    background: var(--bg);
 }
 
 .boost-modal__action-bar > div, .confirmation-modal__action-bar > div, .mute-modal__action-bar > div {
-    color: #ccc;
+    color: var(--textSecondary);
 }
 
 .block-modal .setting-toggle__label, .mute-modal .setting-toggle__label {
-    color: #ccc;
+    color: var(--textSecondary);
 }
 
 .notification.unread::before, .status__wrapper.unread::before {
-    border-left: 2px solid #f09;
+    border-left: 2px solid var(--accent);
 }
 
 .audio-player .video-player__controls {
-    background: #000;
-  border-color: #222;
+    background: var(--accentText);
+  border-color: var(--bg);
 }
 
 .picture-in-picture__footer, .picture-in-picture__header {
-    background: #222;
+    background: var(--bg);
   border-radius: 0;
 }
 
 .picture-in-picture__header .display-name span {
-    color: #777;
+    color: var(--textMuted);
 }
 
 .picture-in-picture {
-    border: 8px solid #111;
+    border: 8px solid var(--bgPage);
 }
 
 .picture-in-picture-placeholder:active, .picture-in-picture-placeholder:focus, .picture-in-picture-placeholder:hover {
-    border-color: #fff;
+    border-color: var(--textBold);
 }
 
 .picture-in-picture-placeholder {
-    border: 2px dashed #777;
-    background: #222;
-    color: #fff;
+    border: 2px dashed var(--textMuted);
+    background: var(--bg);
+    color: var(--textBold);
 }
 
 .poll__chart {
@@ -2446,53 +2494,53 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .tabs-bar__link:focus, .tabs-bar__link:hover, .tabs-bar__link:active {
-	border-color: #fff;
+	border-color: var(--textBold);
 }
 
 .explore__search-header {
-	background: #111;
+	background: var(--bgPage);
 }
 
 .tabs-bar__wrapper {
-  background: #111;
+  background: var(--bgPage);
 }
 
 .explore__search-header .search__input::placeholder {
-  color: #ddd;
+  color: var(--text);
 }
 
 .explore__search-header .search__input {
   border-radius: 0;
-  background: #333;
-  color: #fff;
+  background: var(--bgHead);
+  color: var(--textBold);
 }
 
 .explore__search-header .search .fa {
-	color: #ddd;
+	color: var(--text);
 }
 
 .search-popout {
 	border-radius: 0px;
-	color: #666;
+	color: var(--textMuted);
 }
 
 .search-popout h4 {
-  color: #d07; // versão da cor rosa do tema apropriada para fundo branco
+  color: var(--mutedAccent); // versão da cor rosa do tema apropriada para fundo branco
 }
 
 .report-dialog-modal {
-  color: #f09;
+  color: var(--accent);
   border-radius: 0;
 }
 
 .report-dialog-modal__container {
-  background: #333;
-  border-color: #777;
+  background: var(--bgHead);
+  border-color: var(--textMuted);
 }
 
 .icon-button:active, .icon-button:focus, .icon-button:hover {
-  background-color: #333;
-  color: #fff;
+  background-color: var(--bgHead);
+  color: var(--textBold);
 }
 
 .icon-button {
@@ -2500,50 +2548,50 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 }
 
 .report-dialog-modal__lead, .report-dialog-modal .poll__option.dialog-option > .poll__option__text {
-  color: #ddd;
+  color: var(--text);
 }
 
 .report-dialog-modal .poll__option.dialog-option > .poll__option__text strong {
-  color: #fff;
+  color: var(--textBold);
 }
 
 .report-dialog-modal .dialog-option .poll__input.active {
-  border-color: #fff;
-  background: #fff;
+  border-color: var(--textBold);
+  background: var(--textBold);
 }
 
 .report-dialog-modal .dialog-option .poll__input, .report-dialog-modal .dialog-option .poll__input:active, .report-dialog-modal .dialog-option .poll__input:focus, .report-dialog-modal .dialog-option .poll__input:hover, .report-dialog-modal .poll__option.dialog-option {
-  border-color: #fff;
+  border-color: var(--textBold);
 }
 
 .report-dialog-modal .dialog-option .poll__input {
-  color: #333;
+  color: var(--bgHead);
 }
 
 .status-check-box__status .detailed-status__display-name {
-  color: #ddd;
+  color: var(--text);
 }
 
 .report-dialog-modal .status__content, .report-dialog-modal .status__content p {
-  color: #fff;
+  color: var(--textBold);
   background: transparent;
 }
 
 .status-check-box__status .detailed-status__display-name span {
-  color: #ddd;
+  color: var(--text);
 }
 
   @media screen and (max-width: 600px) { .admin-wrapper .sidebar ul a, .admin-wrapper .sidebar ul ul a {
-  border-color: #333;
+  border-color: var(--bgHead);
 } }
 
 .dimension__item {
-  border-color: #333;
+  border-color: var(--bgHead);
 }
 
 .sparkline {
 	border-radius: 0;
-	background: #333
+	background: var(--bgHead)
 }
 
 .sparkline__graph path:first-child, .trends__item--requires-review .trends__item__sparkline path:first-child {
@@ -2551,60 +2599,60 @@ fill: transparent !important;
 }
 
 .sparkline__graph path:last-child {
-  stroke: #f09 !important;
+  stroke: var(--accent) !important;
 }
 
 .trends__item--requires-review .trends__item__sparkline path:last-child {
-  stroke: #f90 !important;
+  stroke: var(--review) !important;
 }
 
 .sparkline__value__change.positive {
-  color: #0d9;
+  color: var(--green);
 }
 
 .sparkline__label {
-  color: #ddd;
+  color: var(--text);
 }
 
 .dashboard__quick-access {
   border-radius: 0px;
-  background: #d07;
+  background: var(--mutedAccent);
 }
 
 .dashboard__quick-access:hover {
-  background: #f09;
+  background: var(--accent);
 }
 
 a.sparkline:active, a.sparkline:focus, a.sparkline:hover {
-  background: #222;
+  background: var(--bg);
 }
 
 .sparkline__value__change {
-  color: #999;
+  color: var(--textSecondary);
 }
 
 .batch-table__row--attention .name-tag, .batch-table__row--attention .name-tag a, .batch-table__row--attention .name-tag strong, .trends__item--requires-review .trends__item__current, .trends__item--requires-review .trends__item__name, .trends__item--requires-review .trends__item__name a, .batch-table__row--attention .pending-account__header, .batch-table__row--attention .pending-account__header a, .batch-table__row--attention .pending-account__header strong {
-  color: #f90;
+  color: var(--review);
 }
 
 .retention__table__label {
-  color: #ddd;
+  color: var(--text);
 }
 
 .dimension__item__value {
-  color: #999;
+  color: var(--textSecondary);
 }
 
 .pending-account__header {
-  color: #ddd;
+  color: var(--text);
 }
 
 .batch-table__row--attention, .batch-table__row--attention .accounts-table, .batch-table__row--attention .accounts-table__count, .batch-table__row--attention .accounts-table__count small, .batch-table__row--attention .accounts-table a, .batch-table__row--attention .accounts-table strong, .batch-table__row--attention .accounts-table tbody td.accounts-table__extra {
-  color: #ddd;
+  color: var(--text);
 }
 
 body.admin {
-  background: #222;
+  background: var(--bg);
 }
 
 .account {
@@ -2613,35 +2661,35 @@ body.admin {
 
 .notification.notification-follow, .notification.notification-admin-sign-up {
   margin: 8px;
-  background: #222;
+  background: var(--bg);
   border-radius: 2px;
 }
 
 
 .account__header__fields dl:last-child {
-	border-color: #111;
+	border-color: var(--bgPage);
 }
 
 // 15/05/2022
 
 // notificações no celular
 .icon-with-badge__badge {
-  background: #d07;
-  border-color: #111;
+  background: var(--mutedAccent);
+  border-color: var(--bgPage);
   padding: 1px 5px;
   border-radius: 50%;
 }
 
 .scrollable .account-card {
-  background: #222;
+  background: var(--bg);
 }
 
 .scrollable .account-card__bio::after {
-  background: linear-gradient(270deg,#222,transparent);
+  background: linear-gradient(270deg,var(--bg),transparent);
 }
 
 .account-card__counters__item small {
-  color: #ddd;
+  color: var(--text);
 }
 
 .scrollable .account-card__title__avatar .account__avatar, .scrollable .account-card__title__avatar img {
@@ -2655,7 +2703,7 @@ body.admin {
 }
 
 .account-card__bio a {
-  color: #f09;
+  color: var(--accent);
 }
 
 .account-card__header img {
@@ -2663,92 +2711,95 @@ body.admin {
 }
 
 .back-link a {
-  color: #f09; }
+  color: var(--accent); }
 
 // 31/05/2022 3.5.3
 
 .language-dropdown__dropdown__results__item {
-  color: #ddd;
+  color: var(--text);
 }
 
 .language-dropdown__dropdown__results__item__common-name {
-  color: #777;
+  color: var(--textMuted);
 }
 
 .language-dropdown__dropdown__results__item:hover .language-dropdown__dropdown__results__item__common-name, .language-dropdown__dropdown__results__item:focus .language-dropdown__dropdown__results__item__common-name {
-	color: #ddd;
+	color: var(--text);
 }
 
 .language-dropdown__dropdown__results__item:active, .language-dropdown__dropdown__results__item:focus, .language-dropdown__dropdown__results__item:hover {
-  background: #d07;
+  background: var(--mutedAccent);
 }
 
 .language-dropdown__dropdown__results__item.active {
-  background: #b06;
+  background: var(--extraMutedAccent);
 }
 
 .language-dropdown__dropdown__results__item.active .language-dropdown__dropdown__results__item__common-name {
-  color: #ddd;
+  color: var(--text);
 }
 
 .language-dropdown__dropdown__results__item.active:hover, .language-dropdown__dropdown__results__item.active:focus {
-  background: #f09;
-  color: #fff;
+  background: var(--accent);
+  color: var(--accentText);
 }
 
+.language-dropdown__dropdown__results__item.active:is(:hover, :focus) .language-dropdown__dropdown__results__item__common-name {
+    color: var(--accentText);
+}
 
 .emoji-mart-category .emoji-mart-emoji:hover::before {
-    background-color: #f09;
+    background-color: var(--accent);
 }
 
 .log-entry__timestamp {
-  color: #777;
+  color: var(--textMuted);
 }
 
 .log-entry .target, .log-entry .username, .log-entry a {
-  color: #fff;
+  color: var(--textBold);
 }
 
 .log-entry {
-  color: #ddd;
+  color: var(--text);
 }
 
 .report-card__summary__item__content__icon {
-  color: #777;
+  color: var(--textMuted);
 }
 
 .report-card__summary__item__content a {
-  color: #ddd;
+  color: var(--text);
 }
 
 .dropdown-menu__container__header {
-  border-bottom-color: #111;
-  color: #ddd;
+  border-bottom-color: var(--bgPage);
+  color: var(--text);
 }
 
 .dropdown-menu__item.edited-timestamp__history__item {
-  border-bottom-color: #111;
+  border-bottom-color: var(--bgPage);
 }
 
 .dropdown-menu__item {
-  color: #fff;
+  color: var(--textBold);
 }
 
 .dropdown-menu__item a, .dropdown-menu__item button {
-  background: #222;
+  background: var(--bg);
 }
 
 .dropdown-menu__item a:active, .dropdown-menu__item a:focus, .dropdown-menu__item a:hover, .dropdown-menu__item button:active, .dropdown-menu__item button:focus, .dropdown-menu__item button:hover {
-  color: #fff;
-  background: #f09;
+  color: var(--textBold);
+  background: var(--accent);
 }
 
 .dropdown-menu__arrow.top {
-  border-top-color: #222;
+  border-top-color: var(--bg);
 }
 
 .dropdown-menu__arrow.bottom {
-  border-bottom-color: #222;
+  border-bottom-color: var(--bg);
 }
 
 .account__header__fields dd, .account__header__fields dt {
@@ -2761,12 +2812,11 @@ body.admin {
 }
 
 .compare-history-modal__container {
-  background: #222;
+  background: var(--bg);
 }
 
 .compare-history-modal .status__content {
-  color: #fff;
-  font-size: 16px;
+  color: var(--textBold);
 }
 
 .compare-history-modal .report-modal__target {
@@ -2775,7 +2825,7 @@ body.admin {
 
 .compare-history-modal .status__content hr {
   height: .1rem;
-  background-color: #777;
+  background-color: var(--textMuted);
 }
 
 .actions-modal, .block-modal, .boost-modal, .compare-history-modal, .confirmation-modal, .mute-modal, .report-modal {
@@ -2784,20 +2834,20 @@ body.admin {
 }
 
 .actions-modal ul li:not(:empty) a {
-  color: #fff;
-  background: #333;
+  color: var(--textBold);
+  background: var(--bgHead);
 }
 
 .modal-root__modal.actions-modal .icon-button.inverted {
-  color: #fff;
+  color: var(--textBold);
 }
 
 .actions-modal .status {
-  background: #222;
+  background: var(--bg);
 }
 
 .boost-modal__container, .confirmation-modal__container, .mute-modal__container, .block-modal__container, .report-modal__target {
-  background: #333;
+  background: var(--bgHead);
 }
 
 .boost-modal__container .status {
@@ -2817,7 +2867,7 @@ body.admin {
 }
 
 .empty-column-indicator, .error-column, .follow_requests-unlocked_explanation {
-  color: #777;
+  color: var(--textMuted);
 }
 
 button.icon-button i.fa-retweet {
@@ -2842,29 +2892,29 @@ button.icon-button.reblogPrivate:hover i.fa-retweet {
 }
 
 .privacy-dropdown__option:hover .privacy-dropdown__option__content strong, .privacy-dropdown__option.active .privacy-dropdown__option__content strong {
-  color: #000;
+  color: var(--accentText);
   font-weight: 700;
 }
 
 .privacy-dropdown__option:hover .privacy-dropdown__option__content, .privacy-dropdown__option.active .privacy-dropdown__option__content {
-  color: #000;
+  color: var(--accentText);
 }
 
 // Hometown - 22.02.23
 
 .is-multiple-toggle__label {
-  color: #ddd;
+  color: var(--text);
 }
 
 .column-link--transparent.active:hover, .column-link--transparent.active:focus, .column-link--transparent.active:active {
-  color: #000;
-  background: #f09;
+  color: var(--accentText);
+  background: var(--accent);
 }
 
 // 17/11/2024 
 
 .column-link--transparent .icon-with-badge__badge {
-    border-color: #222;
+    border-color: var(--bg);
 }
 
 .column-header__button:last-child {
@@ -2876,7 +2926,7 @@ button.icon-button.reblogPrivate:hover i.fa-retweet {
   }
 
 a.status-card:active .status-card__author, a.status-card:active .status-card__description, a.status-card:active .status-card__host, a.status-card:active .status-card__title, a.status-card:focus .status-card__author, a.status-card:focus .status-card__description, a.status-card:focus .status-card__host, a.status-card:focus .status-card__title, a.status-card:hover .status-card__author, a.status-card:hover .status-card__description, a.status-card:hover .status-card__host, a.status-card:hover .status-card__title {
-    color: #fff;
+    color: var(--textBold);
     text-decoration: none;
 }
 
@@ -2888,28 +2938,28 @@ a.status-card:active .status-card__author, a.status-card:active .status-card__de
 }
 
 .link-footer p, .link-footer p a, .visibility-dropdown__helper {
-	color: #777;
+	color: var(--textMuted);
 }
 
 .compose-form__actions .icon-button.active {
-	color: #000;
+	color: var(--accentText);
 }
 
 .language-dropdown__dropdown .emoji-mart-search input {
-	color: #fff;
-	border-color: #f09;
+	color: var(--textBold);
+	border-color: var(--accent);
 }
 
 .emoji-mart-bar:first-child {
-	background-color: #222;
+	background-color: var(--bg);
 }
 
 .emoji-picker-dropdown__menu {
-	background-color: #222;
+	background-color: var(--bg);
 }
 
 .admin-wrapper .content__heading__tabs a.selected {
-	color: #000;
+	color: var(--accentText);
 }
 
 .account__avatar {
@@ -2921,7 +2971,7 @@ a.status-card:active .status-card__author, a.status-card:active .status-card__de
 }
 
 .account__header .account__header__fields dl, .account__header__fields dl {
-	background-color: #111;
+	background-color: var(--bgPage);
 }
 
 .compose-form .spoiler-input__border {
@@ -2933,7 +2983,7 @@ a.status-card:active .status-card__author, a.status-card:active .status-card__de
 }
 
 .status__quote .status {
-	background-color: #333;
+	background-color: var(--bgHead);
 }
 
 .status__quote, .column > .scrollable {
@@ -2941,45 +2991,45 @@ a.status-card:active .status-card__author, a.status-card:active .status-card__de
 }
 
 blockquote.quote {
-	color: #ddd;
-	background-color: #111;
+	color: var(--text);
+	background-color: var(--bgPage);
 	padding: 10px;
 	border-radius: 4px;
 }
 .status__content__text blockquote::before, .e-content blockquote::before, .edit-indicator__content blockquote::before, .reply-indicator__content blockquote::before {
 	margin-left: -10px;
 	margin-top: -5px;
-	background: #f09;
+	background: var(--accent);
 }
 
 .content-warning {
-	background-color: #000;
+	background-color: var(--bgHead);
 	border-color: transparent;
 }
 
 .search__popout__menu__item:hover, .search__popout__menu__item:focus, .search__popout__menu__item:active, .search__popout__menu__item.selected, .search__popout__menu__item:hover mark, .search__popout__menu__item:focus mark, .search__popout__menu__item:active mark {
-  color: #000;
+  color: var(--accentText);
 }
 
 .safety-action-modal__header__icon {
-	background-color: #333;
+	background-color: var(--bgHead);
 }
 
 .safety-action-modal__status {
-	background-color: #111;
+	background-color: var(--bgPage);
 	border: none;
 }
 
 .safety-action-modal__header {
-	color: #ddd;
+	color: var(--text);
 }
 
 .notification-group__embedded-status .reply-indicator__attachments {
-	color: #777;
+	color: var(--textMuted);
 }
 
 .notification-group__embedded-status__account bdi {
-	color: #fff;
+	color: var(--textBold);
 }
 
 .safety-action-modal__top, .safety-action-modal__bottom {
@@ -2987,23 +3037,26 @@ blockquote.quote {
 }
 
 .modal-root__overlay {
-	background: #222;
+	background: var(--bg);
 	opacity: 0.8;
 }
 
 .button.button-secondary.button--destructive:active, .button.button-secondary.button--destructive:focus, .button.button-secondary.button--destructive:hover {
-  background-color: #000;
+  background-color: var(--accentText);
 }
 
 .hover-card .account-fields dl dt, .hover-card .display-name span {
-	color: #ddd;
+	color: var(--text);
 }
 
 .privacy-dropdown__option:focus, .privacy-dropdown__option.active, .visibility-dropdown__option:focus, .visibility-dropdown__option.active {
-	color: #000;
+	color: var(--accentText);
 }
 
 .compose-form .spoiler-input__input {
 	padding: 12px;
-	font-size: 16px;
+}
+
+.with-zig-zag-decoration::after {
+    display: none;
 }

@@ -35,32 +35,32 @@
   --inv-roxa-mogai: #43a84b;
 
   // bandeira mogai, luminosidade alta (invertida)
-  --inv-vermelha-mogai-clara: hsl(178, 90%, 15%);
-  --inv-laranja-aver-mogai-clara: hsl(197, 93%, 15%);
-  --inv-laranja-mogai-clara: hsl(212, 96%, 15%);
-  --inv-laranja-amar-mogai-clara: hsl(226, 99%, 15%);
-  --inv-amarela-mogai-clara: hsl(238,100%,15%);
-  --inv-verde-lim-mogai-clara: hsl(268,83%,15%);
-  --inv-verde-mogai-clara: hsl(308,99%,15%);
-  --inv-turquesa-mogai-clara: hsl(346,63%,5%);
-  --inv-ciano-mogai-clara: hsl(6,86%,15%);
-  --inv-azul-mogai-clara: hsl(43,75%,15%);
-  --inv-indigo-mogai-clara: hsl(74,96%,15%);
-  --inv-roxa-mogai-clara: hsl(125,43%,15%);
+  --inv-vermelha-mogai-clara: hsl(178, 85%, 15%);
+  --inv-laranja-aver-mogai-clara: hsl(197, 88%, 15%);
+  --inv-laranja-mogai-clara: hsl(212, 91%, 15%);
+  --inv-laranja-amar-mogai-clara: hsl(226, 94%, 15%);
+  --inv-amarela-mogai-clara: hsl(238,95%,15%);
+  --inv-verde-lim-mogai-clara: hsl(268,78%,15%);
+  --inv-verde-mogai-clara: hsl(308,94%,15%);
+  --inv-turquesa-mogai-clara: hsl(346,58%,5%);
+  --inv-ciano-mogai-clara: hsl(6,81%,15%);
+  --inv-azul-mogai-clara: hsl(43,70%,15%);
+  --inv-indigo-mogai-clara: hsl(74,91%,15%);
+  --inv-roxa-mogai-clara: hsl(125,38%,15%);
 
   // bandeira mogai, luminosidade baixa (invertida)
-  --inv-vermelha-mogai-escura: hsl(178, 90%, 70%);
-  --inv-laranja-aver-mogai-escura: hsl(197, 93%, 80%);
-  --inv-laranja-mogai-escura: hsl(212, 96%, 80%);
-  --inv-laranja-amar-mogai-escura: hsl(226, 69%, 80%);
-  --inv-amarela-mogai-escura: hsl(238,70%,75%);
-  --inv-verde-lim-mogai-escura: hsl(268,83%,75%);
-  --inv-verde-mogai-escura: hsl(308,69%,75%);
-  --inv-turquesa-mogai-escura: hsl(346,63%,75%);
-  --inv-ciano-mogai-escura: hsl(6,70%,70%);
-  --inv-azul-mogai-escura: hsl(43,75%,90%);
-  --inv-indigo-mogai-escura: hsl(74,96%,80%);
-  --inv-roxa-mogai-escura: hsl(125,43%,70%);
+  --inv-vermelha-mogai-escura: hsl(178, 85%, 70%);
+  --inv-laranja-aver-mogai-escura: hsl(197, 88%, 80%);
+  --inv-laranja-mogai-escura: hsl(212, 91%, 80%);
+  --inv-laranja-amar-mogai-escura: hsl(226, 64%, 80%);
+  --inv-amarela-mogai-escura: hsl(238,65%,75%);
+  --inv-verde-lim-mogai-escura: hsl(268,78%,75%);
+  --inv-verde-mogai-escura: hsl(308,69%,70%);
+  --inv-turquesa-mogai-escura: hsl(346,58%,75%);
+  --inv-ciano-mogai-escura: hsl(6,65%,70%);
+  --inv-azul-mogai-escura: hsl(43,70%,90%);
+  --inv-indigo-mogai-escura: hsl(74,91%,80%);
+  --inv-roxa-mogai-escura: hsl(125,38%,70%);
 
   // cores originais
   --sediroloc-base: rgb(197, 216, 130);
@@ -192,6 +192,9 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     --color-bg-brand-softest: var(--inv-azul-mogai-escura);
     --color-hometown-main-col: var(--inv-cinza-escura);
     --color-border-primary: var(--inv-turquesa-mogai);
+    --rich-text-decorations-color: var(--inv-turquesa-mogai);
+    --rich-text-text-color: var(--inv-indigo-bem-clara);
+    --rich-text-container-color: var(--inv-cinza-escura);
     .compose-form__submit {
       --color-bg-brand-base: var(--inv-indigo-mogai);
       --color-bg-brand-base-hover: var(--inv-indigo-escura);
@@ -234,7 +237,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     background-color: var(--inv-ciano-mogai-escura);
   }
   .sidebar li a:not(.selected, :hover, :focus) {
-    color: var(--inv-indigo-mogai-clara);
+    color: var(--inv-indigo-bem-clara);
   }
   .batch-table__toolbar {
     background-color: var(--inv-indigo-escura);
@@ -361,7 +364,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     background-color: var(--inv-laranja-aver-mogai-escura);
   }
   ._comp_mini_card__card {
-    background-color: var(--inv-colorides-base);
+    background-color: var(--inv-roxa-mogai-escura);
   }
   ._comp_tab_list__tab {
     color: var(--inv-texto-branco);
@@ -403,7 +406,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     outline-color: var(--color-green-400);
   }
   .compose-form .spoiler-input__input {
-    color: var(--inv-amarela-mogai);
+    color: var(--inv-amarela-mogai-clara);
   }
   .dropdown-button {
     background-color: var(--inv-colorides-base-escura);
@@ -424,7 +427,7 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     background: var(--inv-turquesa-mogai-escura);
   }
   ._comp_form_fields_toggle__input:checked + ._comp_form_fields_toggle__toggle {
-    background: var(--inv-turquesa-mogai);
+    background: var(--inv-azul-mogai);
   }
   .privacy-dropdown__option:focus .privacy-dropdown__option__content, .privacy-dropdown__option:focus .privacy-dropdown__option__content strong, .privacy-dropdown__option:focus .privacy-dropdown__option__additional, .privacy-dropdown__option:focus .visibility-dropdown__option__content, .privacy-dropdown__option:focus .visibility-dropdown__option__content strong, .privacy-dropdown__option:focus .visibility-dropdown__option__additional, .privacy-dropdown__option.active .privacy-dropdown__option__content, .privacy-dropdown__option.active .privacy-dropdown__option__content strong, .privacy-dropdown__option.active .privacy-dropdown__option__additional, .privacy-dropdown__option.active .visibility-dropdown__option__content, .privacy-dropdown__option.active .visibility-dropdown__option__content strong, .privacy-dropdown__option.active .visibility-dropdown__option__additional, .visibility-dropdown__option:focus .privacy-dropdown__option__content, .visibility-dropdown__option:focus .privacy-dropdown__option__content strong, .visibility-dropdown__option:focus .privacy-dropdown__option__additional, .visibility-dropdown__option:focus .visibility-dropdown__option__content, .visibility-dropdown__option:focus .visibility-dropdown__option__content strong, .visibility-dropdown__option:focus .visibility-dropdown__option__additional, .visibility-dropdown__option.active .privacy-dropdown__option__content, .visibility-dropdown__option.active .privacy-dropdown__option__content strong, .visibility-dropdown__option.active .privacy-dropdown__option__additional, .visibility-dropdown__option.active .visibility-dropdown__option__content, .visibility-dropdown__option.active .visibility-dropdown__option__content strong, .visibility-dropdown__option.active .visibility-dropdown__option__additional {
     color: var(--inv-texto-branco);
@@ -561,6 +564,11 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
   .colorides_logo {
     filter: none;
   }
+  @media screen and (max-width: 759px) {
+    .columns-area__panels__pane--navigational .columns-area__panels__pane__inner {
+      background-color: var(--inv-cinza-escura);
+    }
+  }
 }
 
 [data-color-scheme='dark'] {
@@ -579,6 +587,9 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
     --color-bg-brand-base-hover: var(--color-bg-brand-soft);
     --color-bg-brand-softest: var(--inv-indigo-bem-clara);
     --color-hometown-main-col: var(--inv-texto-branco);
+    --rich-text-decorations-color: var(--inv-roxa-mogai);
+    --rich-text-text-color: var(--inv-roxa-bem-escura);
+    --rich-text-container-color: var(--inv-roxa-bem-clara);
     .compose-form__submit {
       --color-bg-brand-base: var(--inv-indigo-mogai);
       --color-bg-brand-base-hover: var(--inv-indigo-escura);
@@ -847,6 +858,11 @@ span._comp_account_header__avatar, div._comp_account_header__header, .account__a
   }
   .status__content a {
     color: var(--inv-ciano-mogai-escura);
+  }
+  @media screen and (max-width: 759px) {
+    .columns-area__panels__pane--navigational .columns-area__panels__pane__inner {
+      background-color: var(--inv-cinza-branca);
+    }
   }
 }
 

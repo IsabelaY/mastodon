@@ -1,4 +1,159 @@
-/*
+@font-face {
+  font-family: 'galyon';
+  src: local('Galyon'),
+    url('../fonts/galyon/Galyon-Regular.woff') format("woff"),
+    url('../fonts/galyon/Galyon-Regular.otf');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'galyon';
+  src: local('Galyon Italic'),
+    url('../fonts/galyon/Galyon-Italic.woff') format("woff"),
+    url('../fonts/galyon/Galyon-Italic.otf');
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'galyon';
+  src: local('Galyon Bold'),
+    url('../fonts/galyon/Galyon-Bold.woff') format("woff"),
+    url('../fonts/galyon/Galyon-Bold.otf');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'vcr';
+  src: local("VCR OSD Mono"), 
+    url('../fonts/VCR_OSD_MONO.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --color-grey-50: #eee;
+  --color-grey-100: #ddd;
+  --color-grey-200: #c8c8c8;
+  --color-grey-300: #c0c0c0;
+  --color-grey-400: #bebebe;
+  --color-grey-500: #fff7;
+  --color-grey-600: #555;
+  --color-grey-700: #414141;
+  --color-grey-800: #333;
+  --color-grey-900: #222;
+  --color-grey-950: #111;
+
+  --color-indigo-50: hsl(240,100%,97%);
+  --color-indigo-100: hsl(240,100%,94%);
+  --color-indigo-200: hsl(240,96%,89%);
+  --color-indigo-300: hsl(240,96%,82%);
+  --color-indigo-400: hsl(240,100%,73%);
+  --color-indigo-500: hsl(240,85%,67%);
+  --color-indigo-600: hsl(240,76%,59%);
+  --color-indigo-700: hsl(240,59%,45%);
+  --color-indigo-800: hsl(240,49%,41%);
+  --color-indigo-900: hsl(240,43%,34%);
+  --color-indigo-950: hsl(240,41%,20%);  
+}
+
+[data-color-scheme='light'] {
+  --texto: #111;
+  --texto-forte: #000;
+  --texto-fraco: #222;
+  --texto-mais-fraco: #444;
+  --texto-super-fraco: #666;
+  --texto-invertido: #fff;
+  --link: #44f;
+  --link-forte: #2929FF;
+  --link-footer: #5d21b5;
+  --fundo-destaque: #40177d;
+  --fundo-destaque-fraco: #77f;
+  --fundo-menu: #000080;
+  --deg-fundo: linear-gradient(45deg,rgb(255,198,222) 0%, rgb(198,198,255) 50%, rgb(198,255,222) 100%);
+  --deg-fundo-vertical: linear-gradient(90deg,rgb(255,198,222) 0%, rgb(198,198,255) 50%, rgb(198,255,222) 100%);
+  --deg-fundo-invertido: linear-gradient(315deg, rgb(255, 198, 222) 0%, rgb(198, 198, 255) 50%, rgb(198, 255, 222) 100%);
+  --deg-janela: linear-gradient(325deg, #4e4eff 0%, #000080 60%, #000080 100%);
+  --deg-quote: linear-gradient(325deg, #77f 0%, #4e4eff 30%, #000080 100%);
+  --deg-refresh: linear-gradient(rgba(255, 0, 255, 0.01) 0%, rgba(255, 0, 255, 0.4) 80%);
+  --cinza-janela: #bebebe;
+  --trans-destaque: #fff4;
+  --trans-mais-destaque: #fff7;
+  --trans-mut: #0001;
+  --trans-mais-mut: #0002;
+  --texto-pouco-trans: #222c;
+  --link-trans: #77f9;
+  --borda-groove: #fff;
+  --borda-sep: #fffb;
+  --sombra-azul: #00f;
+  --sombra-magenta: #f0f;
+  --vermelha-att: #991B00;
+
+  .colorides_logo {
+    filter: none;
+  }
+}
+
+[data-color-scheme='dark'] {
+  --texto: #eee;
+  --texto-forte: #fff;
+  --texto-fraco: #ddd;
+  --texto-mais-fraco: #ccc;
+  --texto-super-fraco: #999;
+  --texto-invertido: #111;
+  --link: #88f;
+  --link-forte: #aaf;
+  --link-footer: hsl(264,69%,75%);
+  --fundo-destaque: hsl(264,69%,89%);
+  --fundo-destaque-fraco: hsl(240,60%,45%);
+  --fundo-menu: #bebebe;
+  --deg-fundo: linear-gradient(45deg,hsl(340,80%,15%) 0%, hsl(290,90%,15%) 50%, hsl(240,80%,15%) 100%);
+  --deg-fundo-vertical: linear-gradient(90deg,hsl(335,100%,15%) 0%, hsl(240,100%,15%) 50%, hsl(145,100%,15%) 100%);
+  --deg-fundo-invertido: linear-gradient(315deg,hsl(335,100%,15%) 0%, hsl(240,100%,15%) 50%, hsl(145,100%,15%) 100%);
+  --deg-janela: linear-gradient(135deg, #f7f 0%, #c7f 60%, #77f 100%);
+  --deg-quote: linear-gradient(325deg, #44f 0%, #77f 30%, #aaf 100%);
+  --deg-refresh: linear-gradient(rgba(255, 128, 255, 0.01) 0%, rgba(255, 128, 255, 0.4) 80%);
+  --cinza-janela: #333;
+  --trans-destaque: #0005;
+  --trans-mais-destaque: #0009;
+  --trans-mut: #fff1;
+  --trans-mais-mut: #fff2;
+  --texto-pouco-trans: #eeec;
+  --link-trans: #88f6;
+  --borda-groove: #000;
+  --borda-sep: #fff4;
+  --sombra-azul: #0ff;
+  --sombra-magenta: #f7f;
+  --vermelha-att: #f88;
+  --color-text-success: #7f7;
+
+  .drawer__inner__mastodon > img {
+    filter: invert(1)
+  }
+
+  .colorides_logo {
+    filter: invert(1);
+  }
+}
+
+:root {
+  --color-text-primary: var(--texto);
+  --color-text-secondary: var(--texto-fraco);
+  --color-text-tertiary: var(--texto-mais-fraco);
+  --color-text-disabled: var(--texto-super-fraco);
+  --color-text-brand: var(--link-forte);
+  --color-text-on-brand-base: var(--texto-forte);
+  --color-bg-primary: var(--cinza-janela);
+  --color-border-primary: var(--borda-sep);
+  --color-bg-brand-base: var(--fundo-destaque-fraco);
+  --color-bg-brand-softest: var(--trans-mais-mut);
+  --rich-text-text-color: var(--texto-forte);
+  --rich-text-decorations-color: var(--sombra-magenta);
+  --rich-text-container-color: var(--trans-destaque);
+}
+
+/* originais:
 
 // Dependent colors
 --color-black: #000000;
