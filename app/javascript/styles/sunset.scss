@@ -212,6 +212,7 @@ P&B&Cinzas: hsl(0,0%,100%), hsl(0,0%,64%), hsl(0,0%,40%), hsl(0,0%,36%), hsl(0,0
  --color-text-secondary: #8c0000;
  --color-text-tertiary: #b31010;
  --color-border-primary: #df7925;
+ --color-border-warning-soft: var(--color-yellow-900);
  --color-bg-secondary: #ccc;
  --color-bg-brand-base: #b35a10;
  --color-bg-brand-base-hover: #8c3f00;
@@ -290,6 +291,63 @@ P&B&Cinzas: hsl(0,0%,100%), hsl(0,0%,64%), hsl(0,0%,40%), hsl(0,0%,36%), hsl(0,0
 
   .more-from-author:hover, .more-from-author:focus-within {
     background-color: #fff;
+  }
+
+  .status__quote-author-button {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-brand);
+  }
+
+  button._comp_tags__tag:hover, button._comp_tags__tag:focus, .column-header__button:hover, .column-header__button:focus {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .column-header__button.active:hover, .column-header__button.active:focus {
+    color: #000;
+  }
+
+  .follow_requests-unlocked_explanation, .switch-to-advanced {
+    color: #000;
+    background-color: var(--color-bg-brand-softest);
+    border: 1px solid var(--color-border-warning-soft);
+  }
+
+  .follow_requests-unlocked_explanation a:hover, .switch-to-advanced a:hover, .follow_requests-unlocked_explanation a:focus, .switch-to-advanced a:focus {
+    color: var(--color-bg-brand-base-hover);
+  }
+
+  .emoji-mart-bar:first-child {
+    background-color: #fff;
+  }
+
+  .emoji-mart-anchor:hover, .emoji-mart-anchor:focus {
+    background-color: var(--color-bg-secondary);
+  }
+
+  ._comp_tab_list__tab:not(.active):is(:hover, :focus), .notification__filter-bar button:is(:hover, :focus), .notification__filter-bar a:is(:hover, :focus) {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .button.button-secondary:active, .button.button-secondary:focus, .button.button-secondary:hover {
+    color: var(--color-bg-brand-base-hover);
+    border-color: var(--color-bg-brand-base-hover);
+    background-color: var(--color-bg-brand-softest);
+  }
+
+  .dropdown-menu__item a:focus:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item a:hover:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item a:active:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:focus:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:hover:where(:not(:disabled):not([aria-disabled="true"])), .dropdown-menu__item button:active:where(:not(:disabled):not([aria-disabled="true"])) {
+    background-color: var(--color-bg-secondary);
+  }
+
+  ._comp_badge__default {
+    background-color: var(--color-yellow-100);
+    border: 1px solid var(--color-yellow-800);
+  }
+
+  .compose-form__poll__select__value {
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-text-primary);
+    padding: 2px;
+    border-radius: 4px;
   }
 }
 
@@ -1980,14 +2038,14 @@ button.table-action-link:hover, a.table-action-link:hover {
   background: var(--color-bg-secondary);
 }
 
-.compose-form .autosuggest-textarea__textarea, .compose-form .spoiler-input__input {
+.compose-form .autosuggest-textarea__textarea, .report-dialog-modal__textarea, .compose-form .spoiler-input__input, .emoji-mart-search input {
 	color: var(--color-text-primary);
   background-color: var(--color-bg-secondary);
   border: 1px solid var(--color-border-primary);
   border-radius: 4px;
 }
 
-.compose-form .autosuggest-textarea__textarea:focus, .compose-form .spoiler-input__input:focus {
+.compose-form .autosuggest-textarea__textarea:focus, .compose-form .spoiler-input__input:focus, .emoji-mart-search input:focus, .report-dialog-modal__textarea:focus {
   background-color: var(--color-bg-primary);
 }
 
@@ -2039,4 +2097,20 @@ div.quote, .reply-indicator__content .status__content__text blockquote, .status_
 .navigation-panel__menu, footer {
   border-radius: 4px;
   border: 1px solid var(--color-border-primary);
+}
+
+.column-header__button {
+  border-radius: 4px;
+}
+
+.column-header__text {
+  line-height: 1.5rem;
+}
+
+.emoji-mart-category .emoji-mart-emoji:hover::before {
+  background-color: var(--color-text-brand);
+}
+
+.with-zig-zag-decoration::after {
+  display: none;
 }
