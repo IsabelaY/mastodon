@@ -1,0 +1,18 @@
+py-BR:
+  simple_form:
+    hints:
+      defaults:
+        setting_default_federation_html: <ul><li>Marque para que suas novas postagens federem a não ser que você mude isso manualmente ao enviar novas postagens.</li><li>Se a opção não estiver marcada, seus brilhos só serão visíveis para pessoas que fizeram login neste servidor (colorid.es).</li><li>Aplicativos externos respeitarão esta configuração por padrão. <a href="https://github.com/hometown-fork/hometown/wiki/Local-only-posting#note-on-3rd-party-apps">Mais informações sobre como isso funciona em aplicativos aqui.</a></li></ul>
+        setting_noindex_html: Afeta seu perfil público e as páginas de suas postagens. Respostas públicas a outres ainda poderão ser indexadas por conta das configurações delus. <a href="https://github.com/hometown-fork/hometown/issues/1234">Mais informações aqui.</a>
+      form_admin_settings:
+        default_federation: Afeta todes que não mudaram esta configuração por si mesmes. Deixar isto desmarcado faz com que noves usuáries façam brilhos não federados por padrão a não ser que mudem suas configurações.
+        norss: Afeta todes que não mudaram esta configuração por si mesmes.
+    labels:
+      defaults:
+        setting_default_federation: Deixe que meus brilhos alcancem outros servidores por padrão
+        setting_expand_usernames: Mostre nome de conta completo de usuáries remotes (com o domínio)
+        setting_noindex: Sinalize que você não quer que seus brilhos sejam indexados em sites de busca
+        setting_norss: Não habilite o feed RSS de meus brilhos públicos
+      form_admin_settings:
+        default_federation: Configure a privacidade de brilhos padrão de noves usuáries para Pública
+        norss: Configure para não habilitar feeds RSS de noves usuáries por padrão
