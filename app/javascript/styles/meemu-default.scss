@@ -72,6 +72,10 @@ $grey-100: #9bcbed;
 
 [data-color-scheme='light'] {
   @include light.tokens;
+
+  .colorides_logo {
+    filter: none;
+  }
 }
 
 [data-color-scheme='dark'] {
