@@ -198,7 +198,7 @@ P&B&Cinzas: hsl(0,0%,100%), hsl(0,0%,64%), hsl(0,0%,40%), hsl(0,0%,36%), hsl(0,0
 }
 
 * {
-  transition: 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
 }
 
 .simple_form span.hint {
@@ -359,12 +359,21 @@ P&B&Cinzas: hsl(0,0%,100%), hsl(0,0%,64%), hsl(0,0%,40%), hsl(0,0%,36%), hsl(0,0
   --color-text-tertiary: #eeb94f; // mudar para #949494 caso a separação visual seja necessária;
   --color-text-on-brand-base: #000;
   --color-border-primary: #8C3F00;
+  --color-border-brand: #df7925;
   --color-bg-brand-base: #df7925;
   --color-bg-brand-softest: #2b2b2b;
   --color-text-disabled: #eee8;
 
   .colorides_logo {
    filter: invert(1);
+  }
+
+  ._comp_tags__tag {
+    border-color: var(--color-border-brand);
+  }
+
+  button._comp_tags__tag:hover, button._comp_tags__tag:focus {
+    background-color: var(--color-bg-brand-softest);
   }
 
   ._comp_tab_list__tab:not(.active):is(:hover, :focus) {
