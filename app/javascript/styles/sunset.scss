@@ -2045,7 +2045,7 @@ button.table-action-link:hover, a.table-action-link:hover {
   border-radius: 4px;
 }
 
-.compose-form .autosuggest-textarea__textarea:focus, .compose-form .spoiler-input__input:focus, .emoji-mart-search input:focus, .report-dialog-modal__textarea:focus {
+.compose-form .autosuggest-textarea__textarea:focus, .compose-form .spoiler-input__input:focus, .emoji-mart-search input:focus, .report-dialog-modal__textarea:focus, .simple_form input[type="text"]:focus, .simple_form input[type="number"]:focus, .simple_form input[type="email"]:focus, .simple_form input[type="password"]:focus, .simple_form input[type="url"]:focus, .simple_form input[type="datetime-local"]:focus, .simple_form textarea:focus {
   background-color: var(--color-bg-primary);
 }
 
