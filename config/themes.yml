@@ -3,8 +3,8 @@ default: styles/colorides_new.scss
 hometown-pastel: styles/hometown-pastel.scss
 sediroloc: styles/sediroloc_new.scss
 mastodon: styles/application.scss
-contrast: styles/contrast.scss
-mastodon-light: styles/mastodon-light.scss
+#contrast: styles/contrast.scss
+#mastodon-light: styles/mastodon-light.scss
 #macaron: styles/macaron.scss
 #fairy-floss: styles/fairy-floss.scss
 rosaceae: styles/pink.scss
